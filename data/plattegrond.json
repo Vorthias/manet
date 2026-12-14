@@ -1,0 +1,1484 @@
+{
+ "bron": "PlattegrondDC.dc.html, schermvoorbeelden versie 1797262688-8aed (pages_plan.py)",
+ "eenheid": "meter; x van west naar oost, y van noord naar zuid; pand 150 x 100",
+ "pand": {
+  "w": 150,
+  "h": 100,
+  "oppervlak_m2": 15000,
+  "bron_oppervlak": "eigenaar",
+  "overige_maten": "voorstel"
+ },
+ "zones": [
+  {
+   "code": "A",
+   "naam": "Palletstellingen droog",
+   "x": 30,
+   "y": 0,
+   "w": 100,
+   "h": 40,
+   "groep": "opsl",
+   "groepnaam": "Opslag droog",
+   "omschrijving": "Hele pallets in stellingen, 16 gangen",
+   "temperatuur": "droog",
+   "stap": "4"
+  },
+  {
+   "code": "B",
+   "naam": "Bulk en blokstapeling",
+   "x": 130,
+   "y": 18,
+   "w": 20,
+   "h": 44,
+   "groep": "opsl",
+   "groepnaam": "Opslag droog",
+   "omschrijving": "Grote partijen op de vloer, per vak",
+   "temperatuur": "droog",
+   "stap": "4"
+  },
+  {
+   "code": "X",
+   "naam": "Gevaarlijke goederen",
+   "x": 130,
+   "y": 0,
+   "w": 20,
+   "h": 18,
+   "groep": "apart",
+   "groepnaam": "Apart",
+   "omschrijving": "Apart compartiment. Alleen in gebruik na controle door een deskundige",
+   "temperatuur": "volgens de regels",
+   "stap": "4"
+  },
+  {
+   "code": "V",
+   "naam": "Vriescel",
+   "x": 0,
+   "y": 10,
+   "w": 30,
+   "h": 22,
+   "groep": "temp",
+   "groepnaam": "Temperatuur",
+   "omschrijving": "Bevroren artikelen in stellingen",
+   "temperatuur": "bevroren, bereik nog in te stellen",
+   "stap": "4"
+  },
+  {
+   "code": "K",
+   "naam": "Koelcel",
+   "x": 0,
+   "y": 32,
+   "w": 30,
+   "h": 30,
+   "groep": "temp",
+   "groepnaam": "Temperatuur",
+   "omschrijving": "Gekoelde artikelen in stellingen",
+   "temperatuur": "gekoeld, bereik nog in te stellen",
+   "stap": "4"
+  },
+  {
+   "code": "TECH",
+   "naam": "Techniek",
+   "x": 0,
+   "y": 0,
+   "w": 30,
+   "h": 10,
+   "groep": "sup",
+   "groepnaam": "Ondersteuning",
+   "omschrijving": "Installaties van het gebouw",
+   "temperatuur": "",
+   "stap": ""
+  },
+  {
+   "code": "P",
+   "naam": "Pickzone legbord",
+   "x": 30,
+   "y": 40,
+   "w": 40,
+   "h": 22,
+   "groep": "out",
+   "groepnaam": "Outbound",
+   "omschrijving": "Kleine artikelen, per stuk of per doos",
+   "temperatuur": "droog",
+   "stap": "6"
+  },
+  {
+   "code": "S",
+   "naam": "Pickzone pallet",
+   "x": 70,
+   "y": 40,
+   "w": 60,
+   "h": 22,
+   "groep": "out",
+   "groepnaam": "Outbound",
+   "omschrijving": "Snellopers, hele dozen vanaf de pallet",
+   "temperatuur": "droog",
+   "stap": "6"
+  },
+  {
+   "code": "PAD",
+   "naam": "Hoofdpad",
+   "x": 0,
+   "y": 62,
+   "w": 150,
+   "h": 5,
+   "groep": "weg",
+   "groepnaam": "Hoofdpad",
+   "omschrijving": "Verkeer tussen docks, opslag en pickzones",
+   "temperatuur": "",
+   "stap": ""
+  },
+  {
+   "code": "INSP-1",
+   "naam": "Inspectie",
+   "x": 0,
+   "y": 67,
+   "w": 20,
+   "h": 16,
+   "groep": "in",
+   "groepnaam": "Inbound",
+   "omschrijving": "Controle bij ontvangst en van retouren",
+   "temperatuur": "droog",
+   "stap": "3"
+  },
+  {
+   "code": "R",
+   "naam": "Retour en quarantaine",
+   "x": 0,
+   "y": 83,
+   "w": 20,
+   "h": 17,
+   "groep": "apart",
+   "groepnaam": "Apart",
+   "omschrijving": "Retouren en geblokkeerde goederen, tot beoordeling",
+   "temperatuur": "droog",
+   "stap": ""
+  },
+  {
+   "code": "WACHT-IN",
+   "naam": "Ontvangst en wachtzone",
+   "x": 20,
+   "y": 67,
+   "w": 40,
+   "h": 33,
+   "groep": "in",
+   "groepnaam": "Inbound",
+   "omschrijving": "Lossen, tellen en controleren per artikel",
+   "temperatuur": "droog, gekoeld kort",
+   "stap": "3"
+  },
+  {
+   "code": "LAAD",
+   "naam": "Laadplek en heftrucks",
+   "x": 60,
+   "y": 67,
+   "w": 30,
+   "h": 15,
+   "groep": "sup",
+   "groepnaam": "Ondersteuning",
+   "omschrijving": "Scanners en heftrucks laden, printers in reserve",
+   "temperatuur": "",
+   "stap": ""
+  },
+  {
+   "code": "CD",
+   "naam": "Cross-dock",
+   "x": 60,
+   "y": 82,
+   "w": 30,
+   "h": 18,
+   "groep": "tl",
+   "groepnaam": "Transport &amp; Logistiek",
+   "omschrijving": "Van inbound naar outbound zonder opslag",
+   "temperatuur": "droog",
+   "stap": "CD"
+  },
+  {
+   "code": "INPAK",
+   "naam": "Inpakken en controle",
+   "x": 90,
+   "y": 67,
+   "w": 40,
+   "h": 16,
+   "groep": "out",
+   "groepnaam": "Outbound",
+   "omschrijving": "Controleren, inpakken, doos- en SSCC-label",
+   "temperatuur": "droog",
+   "stap": "7"
+  },
+  {
+   "code": "KANTOOR",
+   "naam": "Kantoor en kantine",
+   "x": 130,
+   "y": 67,
+   "w": 20,
+   "h": 16,
+   "groep": "sup",
+   "groepnaam": "Ondersteuning",
+   "omschrijving": "Planning, poortadministratie, pauze",
+   "temperatuur": "",
+   "stap": ""
+  },
+  {
+   "code": "WACHT-UIT",
+   "naam": "Expeditie en wachtzone",
+   "x": 90,
+   "y": 83,
+   "w": 60,
+   "h": 17,
+   "groep": "out",
+   "groepnaam": "Outbound",
+   "omschrijving": "Klaarzetten per rit, een baan per outbound dock",
+   "temperatuur": "droog, gekoeld kort",
+   "stap": "8"
+  }
+ ],
+ "stellingen": [
+  {
+   "zone": "A",
+   "x": 30,
+   "y": 5.4,
+   "w": 1.35,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 34.85,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 41.05,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 47.25,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 53.45,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 59.65,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 65.85,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 72.05,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 78.25,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 84.45,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 90.65,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 96.85,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 103.05,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 109.25,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 115.45,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 121.65,
+   "y": 5.4,
+   "w": 2.7,
+   "h": 30.1
+  },
+  {
+   "zone": "A",
+   "x": 127.85,
+   "y": 5.4,
+   "w": 1.35,
+   "h": 30.1
+  },
+  {
+   "zone": "V",
+   "x": 1,
+   "y": 16,
+   "w": 1.35,
+   "h": 14.5
+  },
+  {
+   "zone": "V",
+   "x": 5.85,
+   "y": 16,
+   "w": 2.7,
+   "h": 14.5
+  },
+  {
+   "zone": "V",
+   "x": 12.05,
+   "y": 16,
+   "w": 2.7,
+   "h": 14.5
+  },
+  {
+   "zone": "V",
+   "x": 18.25,
+   "y": 16,
+   "w": 2.7,
+   "h": 14.5
+  },
+  {
+   "zone": "V",
+   "x": 24.45,
+   "y": 16,
+   "w": 1.35,
+   "h": 14.5
+  },
+  {
+   "zone": "K",
+   "x": 1,
+   "y": 38,
+   "w": 1.35,
+   "h": 22.5
+  },
+  {
+   "zone": "K",
+   "x": 5.85,
+   "y": 38,
+   "w": 2.7,
+   "h": 22.5
+  },
+  {
+   "zone": "K",
+   "x": 12.05,
+   "y": 38,
+   "w": 2.7,
+   "h": 22.5
+  },
+  {
+   "zone": "K",
+   "x": 18.25,
+   "y": 38,
+   "w": 2.7,
+   "h": 22.5
+  },
+  {
+   "zone": "K",
+   "x": 24.45,
+   "y": 38,
+   "w": 1.35,
+   "h": 22.5
+  },
+  {
+   "zone": "P",
+   "x": 35.4,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 39.0,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 42.6,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 46.2,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 49.8,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 53.4,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 57.0,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 60.6,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 64.2,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "P",
+   "x": 67.8,
+   "y": 45.5,
+   "w": 1.2,
+   "h": 15.0
+  },
+  {
+   "zone": "S",
+   "x": 74.5,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 80.7,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 86.9,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 93.1,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 99.3,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 105.5,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 111.7,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 117.9,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  },
+  {
+   "zone": "S",
+   "x": 124.1,
+   "y": 45.5,
+   "w": 2.7,
+   "h": 12.5
+  }
+ ],
+ "gangen": [
+  {
+   "zone": "A",
+   "nr": "01",
+   "code": "A-01",
+   "x": 33.1,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "02",
+   "code": "A-02",
+   "x": 39.3,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "03",
+   "code": "A-03",
+   "x": 45.5,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "04",
+   "code": "A-04",
+   "x": 51.7,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "05",
+   "code": "A-05",
+   "x": 57.9,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "06",
+   "code": "A-06",
+   "x": 64.1,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "07",
+   "code": "A-07",
+   "x": 70.3,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "08",
+   "code": "A-08",
+   "x": 76.5,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "09",
+   "code": "A-09",
+   "x": 82.7,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "10",
+   "code": "A-10",
+   "x": 88.9,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "11",
+   "code": "A-11",
+   "x": 95.1,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "12",
+   "code": "A-12",
+   "x": 101.3,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "13",
+   "code": "A-13",
+   "x": 107.5,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "14",
+   "code": "A-14",
+   "x": 113.7,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "15",
+   "code": "A-15",
+   "x": 119.9,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "A",
+   "nr": "16",
+   "code": "A-16",
+   "x": 126.1,
+   "y0": 5.4,
+   "y1": 35.5
+  },
+  {
+   "zone": "V",
+   "nr": "01",
+   "code": "V-01",
+   "x": 4.1,
+   "y0": 16,
+   "y1": 30.5
+  },
+  {
+   "zone": "V",
+   "nr": "02",
+   "code": "V-02",
+   "x": 10.3,
+   "y0": 16,
+   "y1": 30.5
+  },
+  {
+   "zone": "V",
+   "nr": "03",
+   "code": "V-03",
+   "x": 16.5,
+   "y0": 16,
+   "y1": 30.5
+  },
+  {
+   "zone": "V",
+   "nr": "04",
+   "code": "V-04",
+   "x": 22.7,
+   "y0": 16,
+   "y1": 30.5
+  },
+  {
+   "zone": "K",
+   "nr": "01",
+   "code": "K-01",
+   "x": 4.1,
+   "y0": 38,
+   "y1": 60.5
+  },
+  {
+   "zone": "K",
+   "nr": "02",
+   "code": "K-02",
+   "x": 10.3,
+   "y0": 38,
+   "y1": 60.5
+  },
+  {
+   "zone": "K",
+   "nr": "03",
+   "code": "K-03",
+   "x": 16.5,
+   "y0": 38,
+   "y1": 60.5
+  },
+  {
+   "zone": "K",
+   "nr": "04",
+   "code": "K-04",
+   "x": 22.7,
+   "y0": 38,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "01",
+   "code": "P-01",
+   "x": 34.2,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "02",
+   "code": "P-02",
+   "x": 37.8,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "03",
+   "code": "P-03",
+   "x": 41.4,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "04",
+   "code": "P-04",
+   "x": 45.0,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "05",
+   "code": "P-05",
+   "x": 48.6,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "06",
+   "code": "P-06",
+   "x": 52.2,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "07",
+   "code": "P-07",
+   "x": 55.8,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "08",
+   "code": "P-08",
+   "x": 59.4,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "09",
+   "code": "P-09",
+   "x": 63.0,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "P",
+   "nr": "10",
+   "code": "P-10",
+   "x": 66.6,
+   "y0": 45.5,
+   "y1": 60.5
+  },
+  {
+   "zone": "S",
+   "nr": "01",
+   "code": "S-01",
+   "x": 72.75,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "02",
+   "code": "S-02",
+   "x": 78.95,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "03",
+   "code": "S-03",
+   "x": 85.15,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "04",
+   "code": "S-04",
+   "x": 91.35,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "05",
+   "code": "S-05",
+   "x": 97.55,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "06",
+   "code": "S-06",
+   "x": 103.75,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "07",
+   "code": "S-07",
+   "x": 109.95,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "08",
+   "code": "S-08",
+   "x": 116.15,
+   "y0": 45.5,
+   "y1": 58
+  },
+  {
+   "zone": "S",
+   "nr": "09",
+   "code": "S-09",
+   "x": 122.35,
+   "y0": 45.5,
+   "y1": 58
+  }
+ ],
+ "docks": [
+  {
+   "code": "DOCK-IN-1",
+   "richting": "in",
+   "x": 20.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-2",
+   "richting": "in",
+   "x": 25.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-3",
+   "richting": "in",
+   "x": 30.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-4",
+   "richting": "in",
+   "x": 35.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-5",
+   "richting": "in",
+   "x": 40.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-6",
+   "richting": "in",
+   "x": 45.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-7",
+   "richting": "in",
+   "x": 50.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-IN-8",
+   "richting": "in",
+   "x": 55.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-1",
+   "richting": "uit",
+   "x": 95.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-2",
+   "richting": "uit",
+   "x": 100.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-3",
+   "richting": "uit",
+   "x": 105.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-4",
+   "richting": "uit",
+   "x": 110.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-5",
+   "richting": "uit",
+   "x": 115.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-6",
+   "richting": "uit",
+   "x": 120.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-7",
+   "richting": "uit",
+   "x": 125.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-8",
+   "richting": "uit",
+   "x": 130.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-9",
+   "richting": "uit",
+   "x": 135.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": "DOCK-UIT-10",
+   "richting": "uit",
+   "x": 140.75,
+   "y": 99.2,
+   "w": 3.5,
+   "h": 1.8
+  },
+  {
+   "code": null,
+   "richting": "gelijkvloers",
+   "x": 73,
+   "y": 99.2,
+   "w": 4,
+   "h": 1.8,
+   "opmerking": "Gelijkvloerse deur voor bestelbussen; code nog te bevestigen"
+  }
+ ],
+ "banen": [
+  {
+   "code": "WACHT-IN-1",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-1",
+   "x": 20.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-2",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-2",
+   "x": 25.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-3",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-3",
+   "x": 30.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-4",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-4",
+   "x": 35.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-5",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-5",
+   "x": 40.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-6",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-6",
+   "x": 45.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-7",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-7",
+   "x": 50.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-IN-8",
+   "zone": "WACHT-IN",
+   "dock": "DOCK-IN-8",
+   "x": 55.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-1",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-1",
+   "x": 95.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-2",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-2",
+   "x": 100.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-3",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-3",
+   "x": 105.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-4",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-4",
+   "x": 110.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-5",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-5",
+   "x": 115.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-6",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-6",
+   "x": 120.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-7",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-7",
+   "x": 125.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-8",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-8",
+   "x": 130.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-9",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-9",
+   "x": 135.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  },
+  {
+   "code": "WACHT-UIT-10",
+   "zone": "WACHT-UIT",
+   "dock": "DOCK-UIT-10",
+   "x": 140.9,
+   "y": 88.6,
+   "w": 3.2,
+   "h": 10.4
+  }
+ ],
+ "yard": [
+  {
+   "code": "YARD-01",
+   "x": 30,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-02",
+   "x": 34,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-03",
+   "x": 38,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-04",
+   "x": 42,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-05",
+   "x": 46,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-06",
+   "x": 50,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-07",
+   "x": 54,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-08",
+   "x": 58,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-09",
+   "x": 62,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-10",
+   "x": 66,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-11",
+   "x": 70,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  },
+  {
+   "code": "YARD-12",
+   "x": 74,
+   "y": 135,
+   "w": 4,
+   "h": 14
+  }
+ ],
+ "bulkvakken": [
+  {
+   "code": "B-01",
+   "x": 131.5,
+   "y": 25,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-02",
+   "x": 140.5,
+   "y": 25,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-03",
+   "x": 131.5,
+   "y": 34,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-04",
+   "x": 140.5,
+   "y": 34,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-05",
+   "x": 131.5,
+   "y": 43,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-06",
+   "x": 140.5,
+   "y": 43,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-07",
+   "x": 131.5,
+   "y": 52,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  },
+  {
+   "code": "B-08",
+   "x": 140.5,
+   "y": 52,
+   "w": 8,
+   "h": 7.5,
+   "opmerking": "volgorde noord-zuid, west-oost: nog te bevestigen"
+  }
+ ],
+ "poorten": [
+  {
+   "code": "POORT-1",
+   "x": 2,
+   "y": 148.6,
+   "w": 16,
+   "h": 2.6,
+   "richting": "in en uit"
+  }
+ ],
+ "werkplekken": [
+  {
+   "code": "WP-ONTVANGST",
+   "naam": "Ontvangst: pallet- en productlabel",
+   "zone": "WACHT-IN",
+   "x": 42,
+   "y": 79.2,
+   "printer": "ZD421",
+   "aantal": "nog te bevestigen"
+  },
+  {
+   "code": "WP-INPAK",
+   "naam": "Inpakken: doos- en SSCC-label",
+   "zone": "INPAK",
+   "x": 91,
+   "y": 79.4,
+   "printer": "ZD421",
+   "aantal": "nog te bevestigen"
+  },
+  {
+   "code": "WP-EXPEDITIE",
+   "naam": "Expeditie: transportlabel",
+   "zone": "WACHT-UIT",
+   "x": 90.4,
+   "y": 90.6,
+   "printer": "ZD421",
+   "aantal": "nog te bevestigen"
+  },
+  {
+   "code": "LAAD",
+   "naam": "Laadplek scanners en heftrucks",
+   "zone": "LAAD",
+   "x": 75,
+   "y": 74.5,
+   "printer": null,
+   "aantal": null
+  }
+ ],
+ "locatiecode": {
+  "opbouw": "zone-gang-stelling-schap-vak",
+  "voorbeelden": [
+   [
+    "Palletvak",
+    "zone, gang, stelling, schap, vak",
+    "A-07-12-3-1"
+   ],
+   [
+    "Pickvak legbord",
+    "zelfde opbouw, zone P",
+    "P-04-08-2-3"
+   ],
+   [
+    "Pickvak pallet",
+    "zelfde opbouw, zone S; schap 1 is de vloer",
+    "S-03-05-1-2"
+   ],
+   [
+    "Koelcel en vriescel",
+    "zelfde opbouw, zone K of V",
+    "K-02-06-2-1"
+   ],
+   [
+    "Bulkvak op de vloer",
+    "zone en vak",
+    "B-03"
+   ],
+   [
+    "Gevaarlijke goederen",
+    "zelfde opbouw, zone X",
+    "X-01-02-1-1"
+   ],
+   [
+    "Dock",
+    "DOCK-IN of DOCK-UIT met nummer",
+    "DOCK-UIT-7"
+   ],
+   [
+    "Baan in een wachtzone",
+    "wachtzone en het nummer van de dock",
+    "WACHT-UIT-7"
+   ],
+   [
+    "Yard-plek",
+    "YARD met nummer",
+    "YARD-05"
+   ]
+  ],
+  "regels": "Gangen van west naar oost, stellingen van noord naar zuid, schappen van onder naar boven (plattegrond, voorstel). Aantal stellingen, schappen en vakken per gang bepaalt de stellingleverancier: nog te bevestigen."
+ },
+ "deskundige": [
+  "brandcompartimenten, vluchtwegen en nooduitgangen",
+  "sprinklers en brandmelding",
+  "vergunningen voor het gebouw en voor opslag",
+  "vrije hoogte en vloerbelasting",
+  "aantal palletplaatsen per stelling",
+  "koel- en vriesbereik en de isolatie",
+  "opslag van gevaarlijke goederen",
+  "aantal docks, maten van de yard en de draaicirkels van vrachtwagens"
+ ]
+}
