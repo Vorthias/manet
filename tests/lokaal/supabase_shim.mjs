@@ -52,6 +52,16 @@ const server = http.createServer(async (req, res) => {
       return stuur(res, 200, gebruiker({ id: c.sub, email: c.email }))
     }
     if (url.pathname === '/auth/v1/logout') return stuur(res, 204)
+    // Vorth (het portaal waar MANET in zit) leest bij elke pagina twee tabellen voor het kader: organization_member en person.
+    // Hier staan geen Vorth-gegevens: lege lijsten, behalve voor het testaccount in SHIM_VORTH_EIGENAAR. Dat krijgt een
+    // fictieve administratie "Voorbeeldstudio (test)" met de rol eigenaar, zodat ook het kader van de eigenaar te zien is.
+    if (req.method === 'GET' && url.pathname === '/rest/v1/organization_member') {
+      const c = leesToken(req)
+      const eigen = c && process.env.SHIM_VORTH_EIGENAAR && c.email === process.env.SHIM_VORTH_EIGENAAR
+      return stuur(res, 200, eigen ? [{ organization_id: '00000000-0000-4000-8000-00000000f001', role: 'eigenaar',
+        organization: { id: '00000000-0000-4000-8000-00000000f001', slug: 'voorbeeld', name: 'Voorbeeldstudio (test)', base_currency: 'EUR' } }] : [])
+    }
+    if (req.method === 'GET' && url.pathname === '/rest/v1/person') return stuur(res, 200, [])
     const m = url.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/)
     if (m && req.method === 'POST') {
       const c = leesToken(req); if (!c) return stuur(res, 401, { code: 'PGRST301', message: 'JWT ontbreekt' })

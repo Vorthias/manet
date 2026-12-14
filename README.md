@@ -7,10 +7,11 @@ Platform voor groothandel, magazijn (distributiecentrum Marokko) en transport: v
 | Map | Inhoud |
 | --- | --- |
 | `supabase/migrations/` | Database: tabellen, rollen en rechten, functies, row level security. Alles in het schema `manet`. |
-| `app/` | De webapp (Vite, React, TypeScript, supabase-js). Desktop, tablet en Zebra MC2200. |
+| Vorth `src/manet/` | **De schermen staan sinds 14-12-2026 in het Vorth-portaal**, onder `/manet` (Next.js). Inloggen en navigatie via Vorth. Desktop, tablet en Zebra MC2200. Die code staat in de Vorth-repo, niet hier. |
+| `app/` | De eerste, losse versie van de schermen (Vite). Alleen nog als proef; nieuwe wijzigingen gaan naar Vorth `src/manet/`. |
 | `data/plattegrond.json` | De plattegrond van het DC (zones, gangen, 18 docks, banen, yard), gelijk aan de goedgekeurde tekening. |
 | `tests/stroom_test.sql` | Ketentest van de hele orderstroom en de rechten, tegen een lege database. |
-| `tests/lokaal/` | Alleen voor lokaal testen: testmodus-vulling met fictieve gegevens, een kleine nabootsing van Supabase en de rondgang per rol in de browser. |
+| `tests/lokaal/` | Alleen voor lokaal testen: testmodus-vulling met fictieve gegevens, een kleine nabootsing van Supabase en de rondgang per rol in de browser (`vorth_schermen.mjs` voor MANET in Vorth, `schermen.mjs` voor de losse proef). |
 | `tools/` | Hulpscripts: rollen genereren, plattegrond exporteren, migraties bundelen voor de database. |
 
 ## Database
@@ -22,7 +23,12 @@ Eenmalig in Supabase: **Project Settings, Data API, Exposed schemas**: voeg `man
 
 Opslag: buckets `manet-pod` (bewijs van aflevering) en `manet-productfoto`. Nog niet getest tegen het echte project.
 
-## App lokaal starten
+## Schermen
+
+De schermen draaien in Vorth: start Vorth (`npm run dev` in de Vorth-repo) en open `/manet`. Vorth leest
+`NEXT_PUBLIC_SUPABASE_URL` en `NEXT_PUBLIC_SUPABASE_ANON_KEY` uit zijn eigen `.env.local`; MANET gebruikt die ook.
+
+De losse proefversie starten (alleen nog voor vergelijken):
 
 ```bash
 cd app
@@ -39,5 +45,8 @@ Accounts deelt MANET met Vorth (dezelfde Supabase-login). Alleen de platformbehe
 
 ## Wat getest is en wat niet
 
-Getest op een lokale Postgres 16 met dezelfde migraties: de ketentest (`tests/stroom_test.sql`) en een rondgang per rol in Chromium (`tests/lokaal/schermen.mjs`).
-Niet getest: Zebra MC2200 en DataWedge, ZD421-printer, wifi in het DC, Supabase Storage, en de app tegen het echte Supabase-project.
+Getest op een lokale Postgres 16 met dezelfde migraties: de ketentest (`tests/stroom_test.sql`, 78 controles) en een rondgang per rol
+in Chromium door Vorth heen (`tests/lokaal/vorth_schermen.mjs`, 29 controles: desktop, tablet 820 px breed en een MC2200-formaat 360 x 640).
+Op het echte Supabase-project: de migraties staan erin (zie `manet.migratie`) en de rechten zijn met SQL gecontroleerd.
+Niet getest: Zebra MC2200 en DataWedge op het echte toestel, ZD421-printer, wifi in het DC, Supabase Storage met echte bestanden,
+en de schermen tegen het echte Supabase-project (dat kan pas als `manet` bij Exposed schemas staat).
