@@ -9,3 +9,5 @@ do $$ begin create role anon; exception when duplicate_object then null; end $$;
 do $$ begin create role service_role; exception when duplicate_object then null; end $$;
 grant usage on schema auth to authenticated, anon;
 grant execute on function auth.uid() to authenticated, anon;
+-- Supabase heeft deze kolom ook; accounts_voor_vorth geeft hem mee als "laatst ingelogd".
+alter table auth.users add column if not exists last_sign_in_at timestamptz;
