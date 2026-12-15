@@ -1,0 +1,134 @@
+/* Wat dit doet: de stijl van MANET binnen het Vorth-portaal.
+   De eigenaar heeft op 14-12-2026 gevraagd de MANET-stijl te behouden ("Behoud de MANET-stijl"):
+   dezelfde kleuren en vormen als de schermvoorbeelden, met de petrolkleur van het magazijnportaal.
+   Daarom staat hier een eigen set kleuren. Alles hangt onder .manet, zodat niets buiten MANET verandert.
+   Klassen die Vorth zelf al gebruikt (knop, veld, code, scan) heten hier m-knop, m-veld, m-code en m-scan.
+   Beweging: alleen het laadvlak schuift; bij "verminder beweging" staat het stil (ook de regel in globals.css). */
+
+.manet {
+  --ink: #16202b; --ink2: #465362; --ink3: #6b7785; --line: #d9dee5; --line2: #e6eaef; --bg: #f4f6f8; --card: #fff; --head: #eef1f5;
+  --acc: #0f6a73; --accd: #0b5259; --soft: #e8f4f5; /* magazijnportaal */
+  --gh: #1f5fbf; --lev: #1b6b3a; --ver: #a8480a; --win: #a8275a; --it: #5b3fa8; --red: #b42318; --grey: #5b6876;
+  --ok: #1b6b3a; --okbg: #eaf5ee; --warn: #8a5a00; --warnbg: #fff6e0; --err: #b42323; --errbg: #fdecec;
+  --sh: 0 1px 2px rgba(22, 32, 43, 0.06), 0 2px 6px rgba(22, 32, 43, 0.04);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.manet *, .manet *::before, .manet *::after { box-sizing: border-box; }
+.manet a { color: var(--acc); }
+.manet h1, .manet h2, .manet h3 { letter-spacing: -0.01em; margin: 0; font-weight: 700; }
+.manet h1 { font-size: 24px; }
+.manet h2 { font-size: 18px; }
+.manet h3 { font-size: 15px; }
+.manet ul { list-style: disc; }
+.manet button { font-family: inherit; cursor: pointer; }
+.manet :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+.manet button:disabled { opacity: 0.45; cursor: not-allowed; }
+.manet input, .manet select, .manet textarea {
+  font: inherit; color: var(--ink); border: 1px solid #b8c1cc; border-radius: 8px; padding: 10px 12px;
+  background: #fff; min-height: 44px; width: 100%;
+}
+.manet input[type="checkbox"], .manet input[type="radio"] { width: auto; min-height: 0; }
+.manet input[aria-invalid="true"] { border-color: var(--err); }
+.manet label { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin-bottom: 6px; }
+.manet .m-veld { margin-bottom: 14px; }
+.manet .hint { font-size: 12px; color: var(--ink3); margin-top: 4px; }
+.manet .fout { font-size: 13px; color: var(--err); margin-top: 6px; }
+
+.manet .kop { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.manet .kop p { margin: 4px 0 0; color: var(--ink2); }
+.manet .kop .rechten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.manet .kaart { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); padding: 18px; }
+.manet .kaart + .kaart { margin-top: 16px; }
+.manet .raster > .kaart + .kaart { margin-top: 0; }
+.manet .m-code, .manet .t td.m-code { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
+.manet .raster { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.manet .cijfer { font-size: 30px; font-weight: 700; }
+.manet .sub { color: var(--ink2); font-size: 13px; }
+
+.manet .m-knop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: 8px; border: 1px solid var(--acc); background: var(--acc); color: #fff; font-weight: 600; font-size: 15px;
+}
+.manet .m-knop:hover:not(:disabled) { background: var(--accd); }
+.manet .m-knop.licht { background: #fff; color: var(--acc); border-color: #b8c1cc; }
+.manet .m-knop.gevaar { background: var(--err); border-color: var(--err); }
+.manet .m-knop.groot { min-height: 64px; font-size: 20px; padding: 0 24px; width: 100%; }
+
+.manet .t-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.manet .t { border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; overflow: clip; }
+.manet .t th, .manet .t td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+.manet .t thead th { background: var(--head); font-size: 12px; font-weight: 600; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.04em; }
+.manet .t tbody tr:last-child td { border-bottom: 0; }
+.manet .t tbody tr.klik { cursor: pointer; }
+.manet .t tbody tr.klik:hover { background: #f8fafc; }
+.manet .t tbody tr.hit { background: var(--soft); }
+
+.manet .pil { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--head); color: var(--ink2); white-space: nowrap; }
+.manet .pil.ok { background: var(--okbg); color: var(--ok); }
+.manet .pil.warn { background: var(--warnbg); color: var(--warn); }
+.manet .pil.err { background: var(--errbg); color: var(--err); }
+.manet .pil.info { background: #edf3fc; color: var(--gh); }
+.manet .pil.platform { background: var(--it); color: #fff; }
+.manet .pil.eigenaar { background: var(--gh); color: #fff; }
+.manet .melding { border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px; border: 1px solid; }
+.manet .melding.warn { background: var(--warnbg); border-color: #e9c46a; color: #5c3d00; }
+.manet .melding.err { background: var(--errbg); border-color: #f1b0b0; color: #7a1a1a; }
+.manet .melding.ok { background: var(--okbg); border-color: #a9d5b8; color: #14522c; }
+.manet .melding.info { background: #edf3fc; border-color: #b7ccee; color: #174a96; }
+.manet .testband {
+  background: repeating-linear-gradient(45deg, #fff6e0, #fff6e0 12px, #fdefc8 12px, #fdefc8 24px);
+  color: #5c3d00; font-weight: 700; font-size: 13px; text-align: center; padding: 6px; border: 1px solid #e9c46a;
+  border-radius: 10px; margin-bottom: 14px;
+}
+
+/* plattegrond */
+.manet .plan-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.manet .plan { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; touch-action: none; }
+.manet .plan svg { display: block; width: 100%; height: auto; user-select: none; }
+.manet .plan .bediening { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.manet .plan .bediening button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 20px; font-weight: 700; color: var(--ink); }
+.manet .plan-legenda { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--ink2); padding: 10px 2px 0; }
+.manet .plan-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.manet .plan-legenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.manet .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.manet .filters button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.manet .filters button[aria-pressed="true"] { background: var(--acc); color: #fff; border-color: var(--acc); }
+.manet .detail { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.manet .detail dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 10px 0; font-size: 14px; }
+.manet .detail dt { color: var(--ink2); }
+.manet .detail dd { margin: 0; font-weight: 600; }
+
+/* scanner (MC2200: 4 inch, 480 x 800) */
+.manet .scanner { max-width: 520px; margin: 0 auto; }
+.manet .scanner .stap { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink2); }
+.manet .scanner .groot { font-size: 34px; font-weight: 800; letter-spacing: 0.02em; }
+.manet .scanner input.m-scan { font-size: 22px; min-height: 60px; font-family: ui-monospace, Menlo, monospace; }
+.manet .scanner .regel { border: 2px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fff; }
+.manet .scanner .regel.actief { border-color: var(--acc); box-shadow: 0 0 0 3px var(--soft); }
+.manet .scanner .regel.klaar { opacity: 0.6; }
+.manet .wachtrij { font-size: 13px; }
+
+/* Met de zijbalk van Vorth ernaast is er minder ruimte: de plattegrond en het detail onder elkaar tot 1280px. */
+@media (max-width: 1279px) {
+  .manet .plan-wrap { grid-template-columns: minmax(0, 1fr); }
+  .manet .detail { position: static; max-height: none; }
+}
+/* Tablet, telefoon en scanner: brede tabellen schuiven zijwaarts binnen hun kader, de pagina zelf blijft even breed. */
+@media (max-width: 1023px) {
+  .manet .t th, .manet .t td { white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .manet h1 { font-size: 20px; }
+  .manet .kaart { padding: 14px; }
+}
+
+.manet .skel {
+  background: linear-gradient(90deg, #e6eaef 25%, #f4f6f8 37%, #e6eaef 63%);
+  background-size: 400% 100%; animation: manet-skel 1.4s ease infinite; border-radius: 6px;
+}
+@keyframes manet-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) {
+  .manet *, .manet *::before, .manet *::after { transition: none !important; animation: none !important; }
+}

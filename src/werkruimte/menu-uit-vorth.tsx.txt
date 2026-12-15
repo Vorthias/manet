@@ -1,0 +1,71 @@
+"use client";
+
+// Wat dit doet: de navigatie van MANET op zijn eigen site (npm run dev:manet, http://localhost:3001). Eén plek
+// "MANET" met daaronder de schermen die bij jouw rol horen. Vorth zelf toont MANET niet in het menu; daar staat
+// MANET bij Producten. De database controleert de rechten hoe dan ook.
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { isActief } from "@/lib/nav";
+import { useGekozenMagazijn, useManetContext } from "./lib/context";
+import { heeftManet, padVoor, TITEL, toegestanePaginas, type Pagina } from "./lib/menu";
+
+const KLASSE = "vorth-nav-item block rounded-xl px-3 py-2 text-sm";
+
+export function ManetNavLinks({ gebruikerId, alleenManet, vertraging }: { gebruikerId: string | null; alleenManet: boolean; vertraging: number }) {
+  const pad = usePathname() ?? "/";
+  const actief = isActief("/manet", pad);
+  if (!gebruikerId) return <li><Hoofdlink actief={actief} vertraging={vertraging} /></li>;
+  return <MetContext gebruikerId={gebruikerId} alleenManet={alleenManet} vertraging={vertraging} pad={pad} actief={actief} />;
+}
+
+function Hoofdlink({ actief, vertraging }: { actief: boolean; vertraging: number }) {
+  return (
+    <Link
+      href="/manet"
+      aria-current={actief ? "page" : undefined}
+      className={`${KLASSE} ${actief ? "vorth-nav-actief font-medium text-white" : "text-white/70"}`}
+      style={{ animationDelay: `${vertraging}ms` }}
+    >
+      MANET
+      <span className="mt-0.5 block text-xs text-white/40">Groothandel, magazijn en transport</span>
+    </Link>
+  );
+}
+
+function MetContext({ gebruikerId, alleenManet, vertraging, pad, actief }: {
+  gebruikerId: string; alleenManet: boolean; vertraging: number; pad: string; actief: boolean;
+}) {
+  const { ctx } = useManetContext(gebruikerId);
+  const gekozen = useGekozenMagazijn();
+
+  // Geladen en niets te doen in MANET: de plek verdwijnt, behalve voor wie alleen MANET heeft (die krijgt uitleg op de pagina).
+  if (ctx && !heeftManet(ctx) && !alleenManet && !actief) return null;
+
+  const magazijn = ctx ? (ctx.magazijnen.find((m) => m.id === gekozen) ?? ctx.magazijnen[0] ?? null) : null;
+  const schermen: Pagina[] = ctx && (actief || alleenManet) ? toegestanePaginas(ctx, magazijn).filter((p) => p !== "overzicht") : [];
+
+  return (
+    <li>
+      <Hoofdlink actief={actief && pad === "/manet"} vertraging={vertraging} />
+      {schermen.length > 0 && (
+        <ul className="mb-1 ml-3 space-y-0.5 border-l border-white/10 pl-2" aria-label="MANET-schermen">
+          {schermen.map((p) => {
+            const hier = pad === padVoor(p) || pad.startsWith(`${padVoor(p)}/`);
+            return (
+              <li key={p}>
+                <Link
+                  href={padVoor(p)}
+                  aria-current={hier ? "page" : undefined}
+                  className={`vorth-nav-item block rounded-lg px-3 py-1.5 text-[13px] ${hier ? "vorth-nav-actief font-medium text-white" : "text-white/65"}`}
+                >
+                  {TITEL[p]}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </li>
+  );
+}

@@ -1,0 +1,33 @@
+{
+  "name": "manet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MANET: groothandel, magazijn en transport. Eigen app, eigen database, eigen localhost (3001).",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "controleer": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "15.5.29",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": { "node": ">=20" }
+}

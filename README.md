@@ -1,5 +1,12 @@
 # MANET
 
+> **Stand 15-12-2026, gepauzeerd.** De eigenaar besloot MANET helemaal los van Vorth te maken: een eigen app op een eigen
+> localhost (3001) en straks een eigen Supabase-database, net als Autoservice Aker. Op deze branch (`los-van-vorth`) staat het begin:
+> de schermen zijn uit Vorth hierheen gehaald (`src/werkruimte/`), met een eigen `package.json` (Next.js 15.5, poort 3001).
+> De app is nog niet af en bouwt nog niet: inlogscherm, menu, verbinding met de eigen database en de koppeling naar Vorth
+> (`src/server/vorth-accounts.ts`) moeten nog. Een eigen Supabase-project kon nog niet: de gratis limiet van 2 projecten is vol.
+> In Vorth zelf staat MANET niet meer (code, tabellen en product weg). De tekst hieronder beschrijft nog de oude opzet in Vorth.
+
 Platform voor groothandel, magazijn (distributiecentrum Marokko) en transport: van winkelbestelling tot bewijs van aflevering (POD).
 
 ## Waar wat staat
