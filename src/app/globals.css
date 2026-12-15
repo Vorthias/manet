@@ -35,9 +35,37 @@
 .manet .hint { font-size: 12px; color: var(--ink3); margin-top: 4px; }
 .manet .fout { font-size: 13px; color: var(--err); margin-top: 6px; }
 
-.manet .kop { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-.manet .kop p { margin: 4px 0 0; color: var(--ink2); }
-.manet .kop .rechten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* Paginakop zoals in de schermvoorbeelden: grote titel, uitleg, knoppen rechts. */
+.manet .kop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 4px; flex-wrap: wrap; }
+.manet .kop-tekst { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.manet .kop h1 { font-size: 30px; }
+.manet .kop p { margin: 0; color: var(--ink2); font-size: 15px; line-height: 1.5; max-width: 640px; }
+.manet .kop .boven { font-size: 13px; font-weight: 600; color: var(--ink2); }
+.manet .kop-acties { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.manet a.m-knop { text-decoration: none; }
+
+/* Tegels met een cijfer, filters als pillen, zoekbalk */
+.manet .tegels { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.manet .tegel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); padding: 20px;
+  display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; margin: 0;
+}
+.manet .tegel.klikbaar { cursor: pointer; }
+.manet .tegel.klikbaar:hover { border-color: var(--acc); }
+.manet .tegel-titel { font-size: 12px; font-weight: 600; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.04em; }
+.manet .tegel-cijfer { font-size: 26px; font-weight: 700; }
+.manet .tegel-sub { font-size: 13px; color: var(--ink2); }
+.manet .pillen { display: flex; flex-wrap: wrap; gap: 8px; }
+.manet .pillen button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: #fff; color: var(--ink); border: 1px solid #c3cad3;
+}
+.manet .pillen button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.manet .zoekbalk { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.manet .zoekbalk .m-veld { flex: 1 1 260px; margin: 0; }
+.manet .naast { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+.manet .naast > .kaart + .kaart { margin-top: 0; }
+.manet .tabel-rechten td, .manet .tabel-rechten th { white-space: nowrap; }
 
 .manet .kaart { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sh); padding: 18px; }
 .manet .kaart + .kaart { margin-top: 16px; }
@@ -53,6 +81,7 @@
 }
 .manet .m-knop:hover:not(:disabled) { background: var(--accd); }
 .manet .m-knop.licht { background: #fff; color: var(--acc); border-color: #b8c1cc; }
+.manet .m-knop.licht:hover:not(:disabled) { background: var(--soft); }
 .manet .m-knop.gevaar { background: var(--err); border-color: var(--err); }
 .manet .m-knop.groot { min-height: 64px; font-size: 20px; padding: 0 24px; width: 100%; }
 
@@ -134,57 +163,103 @@
 }
 
 /* ============================================================ de eigen site van MANET (sinds 15-12-2026)
-   Pagina, zijbalk met menu, inloggen. Zelfde kleuren als hierboven: donker vlak met de petrolkleur van het magazijnportaal.
-   Vanaf 1024px staat het menu altijd links; op tablet, telefoon en scanner zit het achter de knop Menu. */
+   Portalen zoals in de schermvoorbeelden: elk portaal heeft een eigen accentkleur (--acc, --accd, --soft worden
+   per portaal op .app gezet), een donkere zijbalk met kopjes, "Later" voor wat nog niet gebouwd is, taalknoppen en
+   onderaan organisatie en rol. Vanaf 1024px staat het menu altijd links; op tablet, telefoon en scanner zit het
+   achter de knop Menu. Het logo is dat van de eigenaar (15-12-2026). */
 html, body { margin: 0; padding: 0; }
 body.manet {
   background: var(--bg); min-height: 100vh; font-size: 15px; line-height: 1.45;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 .manet .laadscherm { display: grid; place-items: center; min-height: 100vh; color: var(--ink2); font-weight: 600; }
+.manet .logo { display: block; flex: none; }
+/* Alleen voor schermlezers */
+.manet .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .manet .los { display: grid; place-items: center; min-height: 100vh; padding: 24px 16px; }
 .manet .los-kaart { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sh); padding: 24px; }
 .manet .los-kaart h1 { margin-bottom: 12px; }
-.manet .merk-groot { font-size: 28px; font-weight: 800; letter-spacing: 0.04em; color: var(--acc); margin-bottom: 18px; }
-.manet .merk-groot span { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink2); }
+.manet .merk-groot { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.manet .merk-groot span { font-size: 13px; font-weight: 600; color: var(--ink2); }
 
-.manet .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.manet .app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(90deg, var(--ink) 260px, var(--bg) 260px); }
 .manet .balk { display: none; }
 .manet .zijbalk {
-  background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 18px; padding: 20px 14px;
+  background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 2px; padding: 22px 14px;
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
 }
-.manet .zijbalk .merk { font-size: 22px; font-weight: 800; letter-spacing: 0.06em; padding: 0 8px; border-left: 4px solid var(--acc); }
-.manet .zijbalk .merk span { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, 0.6); margin-top: 2px; }
+.manet .zijbalk .merk { padding: 0 14px 10px; }
 .manet .zijbalk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .manet .zijbalk a, .manet .zijbalk button {
-  display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: rgba(255, 255, 255, 0.82);
-  text-decoration: none; font-weight: 600; font-size: 15px; background: none; border: 0; width: 100%; text-align: left;
+  display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 8px; color: #fff;
+  text-decoration: none; font-weight: 500; font-size: 15px; background: none; border: 0; width: 100%; text-align: left;
 }
-.manet .zijbalk a:hover, .manet .zijbalk button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-.manet .zijbalk a[aria-current="page"] { background: var(--acc); color: #fff; }
-.manet .zijbalk :focus-visible { outline-color: #7fd3da; }
-.manet .zijbalk .onder { margin-top: auto; display: grid; gap: 2px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 14px; }
-.manet .zijbalk .wie { padding: 0 12px 8px; font-size: 14px; overflow-wrap: anywhere; }
+.manet .zijbalk a:hover, .manet .zijbalk button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.manet .zijbalk a[aria-current="page"] { background: var(--acc); color: #fff; font-weight: 600; }
+.manet .zijbalk :focus-visible { outline-color: #fff; }
+.manet .zijbalk a.terug { color: #aeb8c4; font-size: 13px; padding: 4px 14px; }
+.manet .zijbalk .portaal-titel { color: #fff; font-weight: 700; font-size: 18px; padding: 4px 14px 10px; }
+.manet .zijbalk .kopje { padding: 14px 14px 4px; color: #aeb8c4; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.manet .zijbalk .nog-niet {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 10px 14px;
+  color: #aeb8c4; font-size: 15px; font-weight: 500;
+}
+.manet .zijbalk .later { padding: 1px 7px; border-radius: 999px; border: 1px solid #5b6876; font-size: 11px; font-weight: 600; color: #d5dce5; }
+.manet .zijbalk .groep.onderaan { margin-top: auto; padding-top: 8px; }
+.manet .zijbalk .voet { margin-top: auto; padding: 18px 14px 4px; display: flex; flex-direction: column; gap: 8px; }
+.manet .zijbalk .groep.onderaan ~ .voet { margin-top: 0; }
+.manet .talen { display: flex; gap: 6px; }
+.manet .taal { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #d5dce5; border: 1px solid #5b6876; }
+.manet .taal.aan { background: #fff; color: var(--ink); border-color: #fff; }
+.manet .talen.licht .taal { color: var(--ink2); border-color: #c3cad3; }
+.manet .talen.licht .taal.aan { background: var(--ink); color: #fff; border-color: var(--ink); }
+.manet .zijbalk .org { color: #fff; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.manet .zijbalk .org span { display: block; font-weight: 400; color: #d5dce5; }
+.manet .zijbalk .rol { color: #d5dce5; font-size: 13px; }
+.manet .zijbalk .scope { color: #aeb8c4; font-size: 12px; line-height: 1.4; }
+.manet .zijbalk .onder { display: grid; gap: 2px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 12px; margin-top: 12px; }
+.manet .zijbalk .wie { padding: 0 14px 6px; font-size: 14px; overflow-wrap: anywhere; }
 .manet .zijbalk .wie span { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
-.manet .zijbalk .db { margin: 10px 12px 0; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
-.manet .inhoud { padding: 24px 28px 40px; min-width: 0; }
+.manet .zijbalk .db { margin: 8px 14px 0; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.manet .inhoud { padding: 32px 32px 48px; min-width: 0; }
+.manet .inhoud > * + * { margin-top: 20px; }
+
+/* Kies je portaal */
+.manet .kies { max-width: 1120px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 20px; }
+.manet .kies-balk { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.manet .kies-wie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--ink2); }
+.manet .portaal-kaarten { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.manet .portaal-kaart {
+  background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--acc); border-radius: 12px;
+  box-shadow: var(--sh); padding: 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.manet .portaal-kaart p { margin: 0; line-height: 1.5; }
+.manet .portaal-kaart .m-knop { margin-top: auto; align-self: flex-start; }
 
 @media (max-width: 1023px) {
-  .manet .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+  .manet .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; background: var(--bg); }
   .manet .balk {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ink); color: #fff;
-    padding: 8px 12px; position: sticky; top: 0; z-index: 20;
+    padding: 8px 12px; border-bottom: 3px solid var(--acc); position: sticky; top: 0; z-index: 20;
   }
-  .manet .merk-klein { font-weight: 800; letter-spacing: 0.06em; font-size: 18px; border-left: 4px solid var(--acc); padding-left: 8px; }
-  .manet .menu-knop { min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.4); background: none; color: #fff; font-weight: 700; font-size: 15px; }
-  .manet .zijbalk { display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; height: auto; z-index: 19; }
+  .manet .merk-klein { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .manet .menu-knop { flex: none; min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.4); background: none; color: #fff; font-weight: 700; font-size: 15px; }
+  .manet .zijbalk { display: none; position: fixed; top: 63px; left: 0; right: 0; bottom: 0; height: auto; z-index: 19; }
   .manet .zijbalk.open { display: flex; }
   .manet .zijbalk .merk { display: none; }
-  .manet .inhoud { padding: 16px 16px 32px; }
+  .manet .inhoud { padding: 20px 16px 32px; }
+  .manet .kop h1 { font-size: 26px; }
 }
 @media (max-width: 760px) {
-  .manet .inhoud { padding: 12px 10px 28px; }
+  .manet .inhoud { padding: 14px 10px 28px; }
+  .manet .inhoud > * + * { margin-top: 14px; }
+  .manet .kop h1 { font-size: 22px; }
+  .manet .kop p { font-size: 14px; }
+  /* Op telefoon en scanner alleen wat je echt kunt openen: geen Later, geen taalknoppen. */
+  .manet .zijbalk .later-li, .manet .zijbalk .groep.alleen-later, .manet .zijbalk .talen, .manet .zijbalk .scope { display: none; }
+  .manet .tegels { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .manet .tegel { padding: 14px; }
+  .manet .kies { padding: 16px 12px 32px; }
 }

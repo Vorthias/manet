@@ -164,6 +164,16 @@ describe("accounts en organisaties", () => {
     expect(o.status).toBeGreaterThanOrEqual(400);
   });
 
+  it("rollen en rechten: alleen de platformbeheerder kan ze bekijken", async () => {
+    const r = await rpc("rollen_overzicht", beheerder.access_token);
+    expect(r.status).toBe(200);
+    const rollen = r.data as { code: string; soorten: string[]; rechten: Record<string, string> }[];
+    const eigenaar = rollen.find((x) => x.code === "gh_eigenaar");
+    expect(eigenaar?.soorten).toEqual(["groothandel"]);
+    expect(eigenaar?.rechten.verkooporders).toBe("wijzigen");
+    expect((await rpc("rollen_overzicht", medewerker.access_token)).status).toBe(403);
+  });
+
   it("wachtwoord wijzigen vraagt het huidige wachtwoord", async () => {
     const fout = await verzoek("wachtwoord", { body: { huidig: "fout", nieuw: "nieuw-wachtwoord-1" }, token: medewerker.access_token });
     expect(fout.status).toBe(400);

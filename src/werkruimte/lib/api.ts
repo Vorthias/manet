@@ -61,6 +61,7 @@ export interface Beheer {
   magazijnen: { id: string; code: string; naam: string; testmodus: boolean; uitvoerder: string | null; plattegrond: boolean }[]
   leden: { id: string; naam: string; email: string; organisatie: string; rol: string; status: string }[]
 }
+export interface RolInfo { code: string; naam: string; groep: string; omschrijving: string | null; soorten: string[]; rechten: Record<string, Niveau> }
 export interface Aanvraag { id: string; naam: string; organisatie: string; soort: string; rol: string; status: string; aangemaakt_op: string; aangevraagd_door: string | null }
 
 /** Fout van de server (een regel van MANET) of van het netwerk. */
@@ -120,6 +121,7 @@ export const api = {
 
   // Inrichten: alleen de platformbeheerder (de database controleert dat).
   beheer: () => rpc<Beheer>('beheer_overzicht'),
+  rollen: () => rpc<RolInfo[]>('rollen_overzicht'),
   maakOrganisatie: (p: { naam: string; soort: string; land: string }) => rpc<string>('maak_organisatie', { p }),
   maakMagazijn: (p: { code: string; naam: string; uitvoerder_id: string; adres?: string; klanten: string[] }) => rpc<string>('maak_magazijn', { p }),
   importeerPlattegrond: (magazijn: string, plan: unknown) => rpc<{ zones: number; locaties: number; docks: number }>('importeer_plattegrond', { p_magazijn: magazijn, p_plan: plan }),

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 6 112 112">
+  <title>MANET</title>
+  <g transform="translate(10 9)">
+    <path d="M18 77 39 29 60 59 81 29 102 77" fill="none" stroke="#17212B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18" cy="77" r="10" fill="#6241B5" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="39" cy="29" r="10" fill="#2463C8" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="60" cy="59" r="10" fill="#1C713E" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="81" cy="29" r="10" fill="#B64C10" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="102" cy="77" r="10" fill="#B3245B" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+</svg>

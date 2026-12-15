@@ -25,8 +25,28 @@ npm run dev
 Open daarna http://localhost:3001. Stoppen: Ctrl+C in het terminalvenster.
 In VS Code: open de map `manet`, dan Terminal, Run Task, **MANET starten**.
 
-De eerste keer vraagt MANET om het **eerste account**. Dat account wordt platformbeheerder: daarmee maak je organisaties,
-magazijnen, inlogaccounts en rollen (scherm **Inrichten en accounts**). Dat scherm verschijnt maar één keer.
+De eerste keer vraagt MANET om het **eerste account**. Dat account wordt platformbeheerder en komt na het inloggen meteen in
+het paarse **Portaal IT-eigenaar**: daar maak je organisaties, magazijnen, inlogaccounts en rollen. Dat eerste-accountscherm
+verschijnt maar één keer.
+
+## Portalen
+
+Net als in de schermvoorbeelden heeft elke soort gebruiker een eigen portaal met een eigen kleur en menu:
+
+| Portaal | Adres begint met | Kleur | Voor wie |
+| --- | --- | --- | --- |
+| IT-eigenaar | `/it/` | paars | alleen de platformbeheerder |
+| Groothandel | `/groothandel/` | blauw | rollen bij een groothandel |
+| Leverancier | `/leverancier/` | groen | rollen bij een leverancier |
+| Transport & Logistiek | `/transport/` | oranje | rollen bij een vervoerder, ook chauffeurs |
+| Winkel | `/winkel/` | roze | rollen bij een winkel |
+| Magazijnportaal | `/magazijn/` | petrol | magazijnrollen (manager, teamleider, medewerker) |
+
+- Wie één portaal heeft, komt daar meteen in. Wie er meer heeft, kiest op `/portalen` (**Kies je portaal**).
+- Menu-onderdelen met **Later** staan in het ontwerp maar zijn nog niet gebouwd. Er staan geen verzonnen gegevens achter.
+- Oude adressen zoals `/beheer` en `/plattegrond` sturen door naar het nieuwe adres.
+- Het logo staat in `public/manet-logo.svg`; het tabblad-icoon (alleen de M) in `src/app/icon.svg`.
+- De menu's staan in `src/werkruimte/lib/menu.ts`.
 
 ## Database
 
@@ -44,7 +64,7 @@ MANET-server meedraait. Dezelfde migraties, rollen, rechten en row level securit
 
 | Map | Inhoud |
 | --- | --- |
-| `src/werkruimte/` | De schermen: overzicht per rol, plattegrond, taken, scanner, orders, transport, producten, inrichten. Plus `app.tsx` (inloggen, menu, Mijn account). |
+| `src/werkruimte/` | De schermen: overzicht per rol, plattegrond, taken, scanner, orders, transport, producten, de IT-schermen (`schermen/beheer.tsx`). Plus `app.tsx` (inloggen, portalen, zijbalk, Mijn account) en `lib/menu.ts` (portalen en menu's). |
 | `src/lokaal/` | De ingebouwde database en de kleine server ervoor (inloggen, functies, bestanden). Met tests. |
 | `src/app/` | De Next.js-buitenkant: één pagina voor alle adressen, en `/lokaal` voor de database. |
 | `supabase/migrations/` | Database: tabellen, rollen en rechten, functies, row level security. Alles in het schema `manet`. |
@@ -61,10 +81,11 @@ npm run controleer   # typen, lint, codetests en de ketentest
 
 ## Wat getest is en wat niet (15-12-2026)
 
-Getest in de cloud: 43 codetests (waaronder 17 voor de ingebouwde database: eerste account, inloggen, rechten per organisatie,
-wachtwoord, bestanden, alleen localhost), de ketentest tegen de ingebouwde database (78 controles, 0 fout), `next build`, en een
-rondgang in Chromium: eerste account, inrichten, plattegrond inlezen, inlogaccount en rollen, uitloggen, tablet (820 px) en
-een MC2200-formaat (360 x 640).
+Getest in de cloud: 54 codetests (waaronder de ingebouwde database: eerste account, inloggen, rechten per organisatie,
+wachtwoord, bestanden, alleen localhost, rollen en rechten alleen voor de platformbeheerder; en de portalen en menu's),
+de ketentest tegen de ingebouwde database (78 controles, 0 fout), en een rondgang in Chromium met fictieve gegevens:
+eerste account, meteen in Portaal IT-eigenaar, organisaties, magazijn en plattegrond, inlogaccounts en rollen, Kies je portaal,
+Groothandel, Magazijnportaal, oude adressen, tablet (820 px), een MC2200-formaat (360 x 640) en een chauffeur op een telefoon.
 
 Niet getest: op jouw Mac zelf, Zebra MC2200 en DataWedge op het echte toestel, ZD421-printer, wifi in het DC, Outlook, Supabase.
 Vorth: er gaat niets naar Vorth (nog niet ingericht).

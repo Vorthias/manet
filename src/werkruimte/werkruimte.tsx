@@ -1,24 +1,24 @@
 "use client";
 
-// Wat dit doet: de werkruimte van MANET. Het adres /<scherm> bepaalt welk scherm je ziet; het menu staat in de
-// zijbalk (app.tsx). Inloggen en uitloggen doet de app zelf (app.tsx).
-// Bovenaan staan je rechten apart: platformbeheer los van je rol bij een organisatie.
+// Wat dit doet: toont het scherm dat bij het adres /<portaal>/<scherm> hoort, met de paginakop zoals in de
+// schermvoorbeelden (grote titel, uitleg, keuzes rechts). Het menu en de portaalkleur staan in app.tsx.
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { api } from "./lib/api";
-import { kiesMagazijn, useGekozenMagazijn, useManetContext } from "./lib/context";
-import { zetGebruiker } from "./lib/wachtrij";
-import { heeftManet, padVoor, paginaUitPad, TITEL, toegestanePaginas, type Pagina } from "./lib/menu";
-import { Melding } from "./components/ui";
-import { Overzicht, dashboardsVoor, DASH_NAAM, type Dashboard } from "./schermen/overzicht";
+import { useRouter } from "next/navigation";
+import type { Context, Magazijn } from "./lib/api";
+import { kiesMagazijn } from "./lib/context";
+import { dashboardsInPortaal, DASH_NAAM, type Dashboard } from "./lib/dashboards";
+import { padNaarScherm, PORTALEN, type Item, type PortaalId, type Scherm } from "./lib/menu";
+import { Kop, Pillen } from "./components/ui";
+import { Overzicht } from "./schermen/overzicht";
 import { PlattegrondPagina } from "./schermen/plattegrond";
 import { Taken } from "./schermen/taken";
 import { Scanner } from "./schermen/scanner";
 import { Orders } from "./schermen/orders";
 import { Transport } from "./schermen/transport";
 import { Producten } from "./schermen/producten";
-import { Beheer } from "./schermen/beheer";
+import { MijnRitten } from "./schermen/ritten";
+import { ItScherm } from "./schermen/beheer";
 
 function useSmal() {
   const [smal, setSmal] = useState(() => window.matchMedia("(max-width: 760px)").matches);
@@ -31,43 +31,53 @@ function useSmal() {
   return smal;
 }
 
-export default function Werkruimte({ gebruikerId }: { gebruikerId: string }) {
-  const { ctx, fout, ververs } = useManetContext(gebruikerId);
-  const pad = usePathname();
+const IT: Scherm[] = ["organisaties", "magazijnen", "accounts", "rollen", "integraties"];
+const MET_MAGAZIJN: Scherm[] = ["plattegrond", "taken", "scanner", "transport"];
+
+const UITLEG: Partial<Record<Scherm, string>> = {
+  plattegrond: "Zones, docks en plekken. Kies een plek voor de details.",
+  taken: "Taken in dit magazijn verdelen en volgen.",
+  scanner: "Je eigen taken uitvoeren: locatie, artikel en aantal scannen.",
+  orders: "Van bestelling tot afleverbewijs: controleren, vrijgeven en volgen.",
+  transport: "Docks plannen, transportopdrachten maken en ritten uitzetten.",
+  artikelen: "Je eigen artikelen met barcodes en prijzen. MANET verzint geen artikelen, prijzen of voorraad.",
+  leveranciers: "Je leveranciers. Bestellen bij een leverancier gaat nooit automatisch.",
+  ritten: "Alleen de ritten die aan jou zijn toegewezen.",
+};
+const DASH_UITLEG: Record<Dashboard, string> = {
+  kantoor: "Orders per stap, van bestelling tot afleverbewijs. Kies een tegel om de orders te openen.",
+  planning: "Docks en transportopdrachten op dit moment.",
+  manager: "Het werk in dit magazijn op dit moment.",
+  teamleider: "Het werk in dit magazijn op dit moment.",
+  medewerker: "Je volgende taak. Open de scanner om te beginnen.",
+  chauffeur: "De ritten die aan jou zijn toegewezen.",
+  platform: "Platformbeheer.",
+};
+
+export default function Werkruimte({ ctx, magazijn, portaal, item, ververs }: {
+  ctx: Context; magazijn: Magazijn | null; portaal: PortaalId; item: Item; ververs: () => void;
+}) {
   const router = useRouter();
-  const gekozen = useGekozenMagazijn();
-  const [dash, setDash] = useState<Dashboard | null>(null);
   const smal = useSmal();
-  const toegang = heeftManet(ctx);
+  const [dash, setDash] = useState<Dashboard | null>(null);
+  const scherm = item.scherm as Scherm;
 
-  // De scannerwachtrij verstuurt alleen boekingen van wie nu is ingelogd (pooltoestellen wisselen van hand).
-  useEffect(() => { zetGebruiker(gebruikerId); }, [gebruikerId]);
-
-  // Een profiel (alleen de weergavenaam) maken we pas als iemand echt iets in MANET te doen heeft.
   useEffect(() => {
-    if (toegang) void api.zorgVoorProfiel().catch(() => undefined);
-  }, [toegang]);
+    document.title = `${item.naam} · ${PORTALEN[portaal].kort} · MANET`;
+  }, [item.naam, portaal]);
 
-  if (fout) return <Melding soort="err">Kon je MANET-gegevens niet laden: {fout}</Melding>;
-  if (!ctx) return <div className="skel" style={{ height: 160 }} aria-label="Laden" />;
+  if (IT.includes(scherm)) return <ItScherm scherm={scherm} naInrichten={ververs} />;
 
-  if (!toegang) {
-    return (
-      <>
-        <div className="kop"><div><h1>MANET</h1><p>Groothandel, magazijn en transport</p></div></div>
-        <Melding soort="info">Je account heeft nog geen rol in MANET. Alleen de platformbeheerder geeft rollen.</Melding>
-      </>
-    );
-  }
-
-  const magazijn = ctx.magazijnen.find((m) => m.id === gekozen) ?? ctx.magazijnen[0] ?? null;
-  const dashboards = dashboardsVoor(ctx);
+  const ga = (s: Scherm) => {
+    const p = padNaarScherm(ctx, magazijn, portaal, s);
+    if (p) router.push(p);
+  };
+  const dashboards = dashboardsInPortaal(ctx, portaal);
   const actiefDash = dash && dashboards.includes(dash) ? dash : dashboards[0];
-  const toegestaan = toegestanePaginas(ctx, magazijn);
-  const gevraagd = paginaUitPad(pad);
-  const huidig: Pagina = toegestaan.includes(gevraagd) ? gevraagd : "overzicht";
-  const ga = (p: Pagina) => router.push(padVoor(p));
   const test = ctx.lidmaatschappen.some((l) => l.testmodus) || Boolean(magazijn?.testmodus);
+  const toonMagazijn = Boolean(magazijn) && (MET_MAGAZIJN.includes(scherm) || (scherm === "overzicht" && portaal !== "groothandel"));
+  const uitleg = scherm === "overzicht" && actiefDash ? DASH_UITLEG[actiefDash]
+    : item.slug === "bestellingen" ? "Je bestellingen bij de groothandel en hoe ver ze zijn." : UITLEG[scherm];
 
   return (
     <>
@@ -76,49 +86,33 @@ export default function Werkruimte({ gebruikerId }: { gebruikerId: string }) {
           Testmodus: fictieve gegevens. Niets hiervan is echte voorraad, echte klant of echte order.
         </div>
       )}
-      <div className="kop">
-        <div>
-          <h1>{huidig === "overzicht" && actiefDash ? DASH_NAAM[actiefDash] : TITEL[huidig]}</h1>
-          {magazijn && huidig !== "producten" && huidig !== "beheer" && <p>{magazijn.naam}</p>}
-          <div className="rechten" aria-label="Jouw rechten">
-            {ctx.platformbeheerder && <span className="pil platform">Platformbeheerder</span>}
-            {ctx.lidmaatschappen.map((l) => (
-              <span key={l.organisatie_id + l.rol_code} className="pil eigenaar">{l.rol} · {l.organisatie}</span>
-            ))}
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {ctx.magazijnen.length > 1 && (
-            <select aria-label="Magazijn" value={magazijn?.id} onChange={(e) => kiesMagazijn(e.target.value)} style={{ width: "auto" }}>
+      <Kop
+        titel={item.naam}
+        uitleg={uitleg}
+        boven={toonMagazijn && magazijn ? <><span className="m-code">{magazijn.code}</span> {magazijn.naam}</> : undefined}
+        acties={toonMagazijn && ctx.magazijnen.length > 1 ? (
+          <div className="m-veld" style={{ margin: 0, minWidth: 220 }}>
+            <label htmlFor="kies-magazijn">Magazijn</label>
+            <select id="kies-magazijn" value={magazijn?.id} onChange={(e) => kiesMagazijn(e.target.value)}>
               {ctx.magazijnen.map((m) => <option key={m.id} value={m.id}>{m.naam}</option>)}
             </select>
-          )}
-          {huidig === "overzicht" && dashboards.length > 1 && (
-            <div className="filters" role="group" aria-label="Dashboard" style={{ margin: 0 }}>
-              {dashboards.map((d) => (
-                <button key={d} aria-pressed={d === actiefDash} onClick={() => setDash(d)}>{DASH_NAAM[d]}</button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+          </div>
+        ) : undefined}
+      />
 
-      {gevraagd !== huidig && (
-        <Melding soort="warn">Het scherm {TITEL[gevraagd]} hoort niet bij jouw rol of bij dit magazijn. Je ziet het overzicht.</Melding>
+      {scherm === "overzicht" && dashboards.length > 1 && actiefDash && (
+        <Pillen label="Overzicht voor" keuzes={dashboards.map((d) => ({ id: d, naam: DASH_NAAM[d] }))} waarde={actiefDash} kies={setDash} />
       )}
 
-      {huidig === "overzicht" && (actiefDash
-        ? <Overzicht ctx={ctx} magazijn={magazijn} dashboard={actiefDash} ga={ga} />
-        : <Melding soort="info">Je account heeft nog geen actieve rol. De platformbeheerder keurt rollen goed.</Melding>)}
-      {huidig === "plattegrond" && magazijn && <PlattegrondPagina ctx={ctx} magazijn={magazijn} compact={smal} />}
-      {huidig === "taken" && magazijn && <Taken ctx={ctx} magazijn={magazijn} />}
-      {huidig === "scanner" && <Scanner />}
-      {huidig === "orders" && <Orders ctx={ctx} />}
-      {huidig === "transport" && <Transport ctx={ctx} magazijn={magazijn} />}
-      {huidig === "producten" && <Producten ctx={ctx} />}
-      {huidig === "beheer" && <Beheer naInrichten={ververs} />}
-
-      <p className="hint" style={{ marginTop: 24 }}>Taal: Nederlands. Frans, Engels en Arabisch volgen.</p>
+      {scherm === "overzicht" && actiefDash && <Overzicht ctx={ctx} magazijn={magazijn} dashboard={actiefDash} ga={ga} />}
+      {scherm === "plattegrond" && magazijn && <PlattegrondPagina ctx={ctx} magazijn={magazijn} compact={smal} />}
+      {scherm === "taken" && magazijn && <Taken ctx={ctx} magazijn={magazijn} />}
+      {scherm === "scanner" && <Scanner />}
+      {scherm === "orders" && <Orders ctx={ctx} />}
+      {scherm === "transport" && <Transport ctx={ctx} magazijn={magazijn} />}
+      {scherm === "artikelen" && <Producten ctx={ctx} deel="artikelen" />}
+      {scherm === "leveranciers" && <Producten ctx={ctx} deel="leveranciers" />}
+      {scherm === "ritten" && <MijnRitten />}
     </>
   );
 }

@@ -12,8 +12,9 @@ type Barcode = { barcode: string; soort: string; inhoud: string }
 const centen = (s: string) => s.trim() === '' ? null : Math.round(Number(s.replace(',', '.')) * 100)
 const bedrag = (p: { centen: number; valuta: string } | null) => p ? `${(p.centen / 100).toFixed(2).replace('.', ',')} ${p.valuta}` : '-'
 
-/** Leveranciers en producten invoeren door de eigenaar of inkoper. Alles start leeg; niets wordt verzonnen. */
-export function Producten({ ctx }: { ctx: Context }) {
+/** Leveranciers en producten invoeren door de eigenaar of inkoper. Alles start leeg; niets wordt verzonnen.
+ *  deel: welk menu-onderdeel (Artikelen en prijzen, of Leveranciers). */
+export function Producten({ ctx, deel = 'artikelen' }: { ctx: Context; deel?: Deel }) {
   const orgs = ctx.lidmaatschappen.filter((l) => niveau(ctx, 'assortiment', l.organisatie_id) >= MAG.bekijken)
     .filter((l, i, a) => a.findIndex((x) => x.organisatie_id === l.organisatie_id) === i)
   const [org, setOrg] = useState<Lidmaatschap | undefined>(orgs[0])
@@ -24,12 +25,14 @@ export function Producten({ ctx }: { ctx: Context }) {
         <div className="m-veld" style={{ maxWidth: 360 }}><label htmlFor="org">Organisatie</label>
           <select id="org" value={org.organisatie_id} onChange={(e) => setOrg(orgs.find((o) => o.organisatie_id === e.target.value))}>{orgs.map((o) => <option key={o.organisatie_id} value={o.organisatie_id}>{o.organisatie}</option>)}</select></div>
       )}
-      <Assortiment key={org.organisatie_id} ctx={ctx} org={org} />
+      <Assortiment key={org.organisatie_id} ctx={ctx} org={org} deel={deel} />
     </>
   )
 }
 
-function Assortiment({ ctx, org }: { ctx: Context; org: Lidmaatschap }) {
+export type Deel = 'artikelen' | 'leveranciers'
+
+function Assortiment({ ctx, org, deel }: { ctx: Context; org: Lidmaatschap; deel: Deel }) {
   const producten = useData(() => api.producten(org.organisatie_id), [org.organisatie_id])
   const leveranciers = useData(() => api.leveranciers(org.organisatie_id), [org.organisatie_id])
   const magWijzigen = niveau(ctx, 'assortiment', org.organisatie_id) >= MAG.wijzigen
@@ -87,8 +90,8 @@ function Assortiment({ ctx, org }: { ctx: Context; org: Lidmaatschap }) {
       {melding && <Melding soort={melding.soort}>{melding.tekst}</Melding>}
       {magWijzigen && (
         <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
-          <button className="m-knop" onClick={() => setOpen(open === 'product' ? null : 'product')}>Product toevoegen</button>
-          <button className="m-knop licht" onClick={() => setOpen(open === 'leverancier' ? null : 'leverancier')}>Leverancier toevoegen</button>
+          {deel === 'artikelen' && <button className="m-knop" aria-expanded={open === 'product'} onClick={() => setOpen(open === 'product' ? null : 'product')}>Product toevoegen</button>}
+          {deel === 'leveranciers' && <button className="m-knop" aria-expanded={open === 'leverancier'} onClick={() => setOpen(open === 'leverancier' ? null : 'leverancier')}>Leverancier toevoegen</button>}
         </div>
       )}
 
@@ -149,7 +152,7 @@ function Assortiment({ ctx, org }: { ctx: Context; org: Lidmaatschap }) {
         </section>
       )}
 
-      <section className="kaart">
+      {deel === 'artikelen' && <section className="kaart">
         <h2>Producten</h2>
         <Laden fout={producten.fout} bezig={producten.bezig} leeg={!producten.data} />
         {producten.data && producten.data.length === 0 && <Leeg>Nog geen producten. Voeg je eerste echte product toe; MANET verzint geen artikelen, prijzen of voorraad.</Leeg>}
@@ -163,15 +166,15 @@ function Assortiment({ ctx, org }: { ctx: Context; org: Lidmaatschap }) {
             ))}</tbody>
           </table></div>
         )}
-      </section>
-      <section className="kaart">
+      </section>}
+      {deel === 'leveranciers' && <section className="kaart">
         <h2>Leveranciers</h2>
         {leveranciers.data && leveranciers.data.length === 0 && <Leeg>Nog geen leveranciers.</Leeg>}
         {leveranciers.data && leveranciers.data.length > 0 && (
           <div className="t-wrap"><table className="t" style={{ marginTop: 10 }}><thead><tr><th>Naam</th><th>Land</th><th>Contact</th></tr></thead>
             <tbody>{leveranciers.data.map((l) => <tr key={l.id}><td><strong>{l.naam}</strong></td><td>{l.land ?? '-'}</td><td>{[l.contactpersoon, l.email, l.telefoon].filter(Boolean).join(' · ') || '-'}</td></tr>)}</tbody></table></div>
         )}
-      </section>
+      </section>}
     </>
   )
 }

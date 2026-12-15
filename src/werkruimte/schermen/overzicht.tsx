@@ -1,28 +1,12 @@
 import { MijnRitten } from './ritten'
 import { api, SOORT_NL, type Context, type Magazijn } from '../lib/api'
 import { Laden, Leeg, Pil, tijd, useData } from '../components/ui'
-import type { Pagina } from '../lib/menu'
+import type { Scherm } from '../lib/menu'
+import type { Dashboard } from '../lib/dashboards'
 
-export type Dashboard = 'kantoor' | 'planning' | 'manager' | 'teamleider' | 'medewerker' | 'chauffeur' | 'platform'
+export { dashboardsVoor, DASH_NAAM, type Dashboard } from '../lib/dashboards'
 
-/** Welk dashboard hoort bij welke rol. Iemand met meer rollen krijgt meer dashboards. */
-export function dashboardsVoor(ctx: Context): Dashboard[] {
-  const rollen = new Set(ctx.lidmaatschappen.map((l) => l.rol_code))
-  const uit: Dashboard[] = []
-  if (['gh_eigenaar', 'kantoororderbeheerder', 'inkoper_productbeheerder', 'winkel_eigenaar', 'winkelmanager'].some((r) => rollen.has(r))) uit.push('kantoor')
-  if (['planner_dispatcher', 'transportmanager', 'tl_eigenaar'].some((r) => rollen.has(r))) uit.push('planning')
-  if (rollen.has('magazijn_manager')) uit.push('manager')
-  if (rollen.has('magazijn_teamleider')) uit.push('teamleider')
-  if (rollen.has('magazijn_medewerker')) uit.push('medewerker')
-  if (rollen.has('chauffeur')) uit.push('chauffeur')
-  if (ctx.platformbeheerder) uit.push('platform')
-  return uit
-}
-export const DASH_NAAM: Record<Dashboard, string> = {
-  kantoor: 'Kantoor', planning: 'Planning en dispatch', manager: 'Magazijn Manager', teamleider: 'Teamleider', medewerker: 'Medewerker', chauffeur: 'Chauffeur', platform: 'Platformbeheer',
-}
-
-export function Overzicht({ ctx, magazijn, dashboard, ga }: { ctx: Context; magazijn: Magazijn | null; dashboard: Dashboard; ga: (p: Pagina) => void }) {
+export function Overzicht({ ctx, magazijn, dashboard, ga }: { ctx: Context; magazijn: Magazijn | null; dashboard: Dashboard; ga: (p: Scherm) => void }) {
   if (dashboard === 'kantoor') return <Kantoor ga={ga} />
   if (dashboard === 'planning') return <Planning ga={ga} magazijn={magazijn} />
   if ((dashboard === 'manager' || dashboard === 'teamleider') && magazijn) return <Magazijnleiding ctx={ctx} magazijn={magazijn} manager={dashboard === 'manager'} ga={ga} />
@@ -34,19 +18,23 @@ export function Overzicht({ ctx, magazijn, dashboard, ga }: { ctx: Context; maga
 
 function Tegel({ titel, waarde, status, onClick }: { titel: string; waarde: number | string; status?: string; onClick?: () => void }) {
   return (
-    <button className="kaart" onClick={onClick} style={{ textAlign: 'left', cursor: onClick ? 'pointer' : 'default', font: 'inherit', color: 'inherit' }}>
-      <div className="sub">{titel} {status && <Pil status={status} />}</div><div className="cijfer">{waarde}</div>
-    </button>
+    onClick ? (
+      <button type="button" className="tegel klikbaar" onClick={onClick}>
+        <span className="tegel-titel">{titel}</span><span className="tegel-cijfer">{waarde}</span>{status && <span className="tegel-sub"><Pil status={status} /></span>}
+      </button>
+    ) : (
+      <div className="tegel"><div className="tegel-titel">{titel}</div><div className="tegel-cijfer">{waarde}</div></div>
+    )
   )
 }
 
-function Kantoor({ ga }: { ga: (p: Pagina) => void }) {
+function Kantoor({ ga }: { ga: (p: Scherm) => void }) {
   const o = useData(() => api.orders(), [], 60)
   const n = (s: string[]) => (o.data ?? []).filter((x) => s.includes(x.orderstatus)).length
   return (
     <>
       <Laden fout={o.fout} bezig={o.bezig} leeg={!o.data} />
-      <div className="raster">
+      <div className="tegels">
         <Tegel titel="Te controleren" waarde={n(['ingediend'])} status="ingediend" onClick={() => ga('orders')} />
         <Tegel titel="Vrij te geven" waarde={n(['gecontroleerd'])} onClick={() => ga('orders')} />
         <Tegel titel="In het magazijn" waarde={n(['vrijgegeven', 'in_uitvoering', 'klaar_voor_verzending'])} onClick={() => ga('orders')} />
@@ -56,15 +44,15 @@ function Kantoor({ ga }: { ga: (p: Pagina) => void }) {
       <div className="kaart" style={{ marginTop: 16 }}>
         <h2>Snel naar</h2>
         <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
-          <button className="m-knop" onClick={() => ga('orders')}>Orders</button>
-          <button className="m-knop licht" onClick={() => ga('producten')}>Producten en leveranciers</button>
+          <button className="m-knop" onClick={() => ga('orders')}>Verkooporders</button>
+          <button className="m-knop licht" onClick={() => ga('artikelen')}>Artikelen en prijzen</button>
         </div>
       </div>
     </>
   )
 }
 
-function Planning({ ga, magazijn }: { ga: (p: Pagina) => void; magazijn: Magazijn | null }) {
+function Planning({ ga, magazijn }: { ga: (p: Scherm) => void; magazijn: Magazijn | null }) {
   const t = useData(() => api.transport(), [], 60)
   const p = useData(() => magazijn ? api.plattegrond(magazijn.id) : Promise.resolve(null), [magazijn?.id], 60)
   const docks = (p.data?.locaties ?? []).filter((x) => x.dock)
@@ -73,7 +61,7 @@ function Planning({ ga, magazijn }: { ga: (p: Pagina) => void; magazijn: Magazij
   return (
     <>
       <Laden fout={t.fout} bezig={t.bezig} leeg={!t.data} />
-      <div className="raster">
+      <div className="tegels">
         <Tegel titel="Docks vrij" waarde={d('vrij')} status="vrij" onClick={() => ga('transport')} />
         <Tegel titel="Docks gepland" waarde={d('gepland')} status="gepland" onClick={() => ga('transport')} />
         <Tegel titel="Docks geblokkeerd" waarde={d('geblokkeerd')} status="geblokkeerd" onClick={() => ga('plattegrond')} />
@@ -84,7 +72,7 @@ function Planning({ ga, magazijn }: { ga: (p: Pagina) => void; magazijn: Magazij
   )
 }
 
-function Magazijnleiding({ ctx, magazijn, manager, ga }: { ctx: Context; magazijn: Magazijn; manager: boolean; ga: (p: Pagina) => void }) {
+function Magazijnleiding({ ctx, magazijn, manager, ga }: { ctx: Context; magazijn: Magazijn; manager: boolean; ga: (p: Scherm) => void }) {
   const taken = useData(() => api.taken(magazijn.id), [magazijn.id], 20)
   const uitz = useData(() => api.uitzonderingen(magazijn.id), [magazijn.id], 30)
   const mensen = useData(() => api.uitvoerders(magazijn.id), [magazijn.id], 60)
@@ -92,7 +80,7 @@ function Magazijnleiding({ ctx, magazijn, manager, ga }: { ctx: Context; magazij
   void ctx
   return (
     <>
-      <div className="raster">
+      <div className="tegels">
         <Tegel titel="Wacht op toewijzing" waarde={n(['vrijgegeven', 'wacht_op_toewijzing'])} status="wacht_op_toewijzing" onClick={() => ga('taken')} />
         <Tegel titel="Bezig" waarde={n(['toegewezen', 'in_uitvoering'])} onClick={() => ga('taken')} />
         <Tegel titel="Controle nodig" waarde={n(['controle_nodig', 'geblokkeerd'])} status="controle_nodig" onClick={() => ga('taken')} />
@@ -125,7 +113,7 @@ function Magazijnleiding({ ctx, magazijn, manager, ga }: { ctx: Context; magazij
   )
 }
 
-function Medewerker({ ga }: { ga: (p: Pagina) => void }) {
+function Medewerker({ ga }: { ga: (p: Scherm) => void }) {
   const t = useData(() => api.mijnTaak(), [], 30)
   return (
     <div className="kaart" style={{ maxWidth: 560 }}>
@@ -146,11 +134,11 @@ function Chauffeur() {
   return <MijnRitten />
 }
 
-function Platform({ ctx, ga }: { ctx: Context; ga: (p: Pagina) => void }) {
+function Platform({ ctx, ga }: { ctx: Context; ga: (p: Scherm) => void }) {
   const a = useData(() => api.aanvragen(), [], 60)
   return (
-    <div className="raster">
-      <Tegel titel="Open accountaanvragen" waarde={(a.data ?? []).length} status={(a.data ?? []).length ? 'aangevraagd' : undefined} onClick={() => ga('beheer')} />
+    <div className="tegels">
+      <Tegel titel="Open accountaanvragen" waarde={(a.data ?? []).length} status={(a.data ?? []).length ? 'aangevraagd' : undefined} onClick={() => ga('accounts')} />
       <Tegel titel="Jouw organisaties" waarde={new Set(ctx.lidmaatschappen.map((l) => l.organisatie_id)).size} />
       <Tegel titel="Magazijnen" waarde={ctx.magazijnen.length} />
     </div>

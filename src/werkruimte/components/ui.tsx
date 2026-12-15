@@ -43,3 +43,41 @@ export function tijd(s: string | null | undefined) {
   if (!s) return '-'
   return new Date(s).toLocaleString('nl-NL', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
+
+/** Paginakop zoals in de schermvoorbeelden: een regel erboven (optioneel), grote titel, uitleg en knoppen rechts. */
+export function Kop({ titel, uitleg, boven, acties }: { titel: string; uitleg?: ReactNode; boven?: ReactNode; acties?: ReactNode }) {
+  return (
+    <div className="kop">
+      <div className="kop-tekst">
+        {boven && <div className="boven">{boven}</div>}
+        <h1>{titel}</h1>
+        {uitleg && <p>{uitleg}</p>}
+      </div>
+      {acties && <div className="kop-acties">{acties}</div>}
+    </div>
+  )
+}
+
+/** Tegels met een cijfer, zoals bovenaan de schermen in de schermvoorbeelden. */
+export function Tegels({ items }: { items: { titel: string; waarde: ReactNode; sub?: ReactNode }[] }) {
+  return (
+    <div className="tegels">
+      {items.map((t) => (
+        <div className="tegel" key={t.titel}>
+          <div className="tegel-titel">{t.titel}</div>
+          <div className="tegel-cijfer">{t.waarde}</div>
+          {t.sub && <div className="tegel-sub">{t.sub}</div>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Keuzeknoppen in de vorm van pillen (filters). */
+export function Pillen<T extends string>({ label, keuzes, waarde, kies }: { label: string; keuzes: { id: T; naam: string }[]; waarde: T; kies: (id: T) => void }) {
+  return (
+    <div className="pillen" role="group" aria-label={label}>
+      {keuzes.map((k) => <button key={k.id} type="button" aria-pressed={k.id === waarde} onClick={() => kies(k.id)}>{k.naam}</button>)}
+    </div>
+  )
+}
