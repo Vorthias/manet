@@ -1,0 +1,5 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "search.exclude": { ".lokale-database": true, ".next": true },
+  "files.watcherExclude": { "**/.lokale-database/**": true }
+}

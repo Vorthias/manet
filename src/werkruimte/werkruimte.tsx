@@ -1,7 +1,7 @@
 "use client";
 
-// Wat dit doet: de werkruimte van MANET binnen Vorth. Het adres /manet/<scherm> bepaalt welk scherm je ziet;
-// het menu staat in de zijbalk van Vorth (src/manet/nav.tsx). Inloggen en uitloggen doet Vorth zelf.
+// Wat dit doet: de werkruimte van MANET. Het adres /<scherm> bepaalt welk scherm je ziet; het menu staat in de
+// zijbalk (app.tsx). Inloggen en uitloggen doet de app zelf (app.tsx).
 // Bovenaan staan je rechten apart: platformbeheer los van je rol bij een organisatie.
 
 import { useEffect, useState } from "react";

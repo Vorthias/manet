@@ -1,10 +1,11 @@
 // Wat dit doet: het inrichtscherm van MANET, alleen voor de platformbeheerder. Hier maak je organisaties
-// en magazijnen aan, lees je de plattegrond in en geef je bestaande accounts een rol. Organisaties kunnen
-// dit zelf niet: de database weigert het voor iedereen behalve de platformbeheerder.
+// en magazijnen aan, lees je de plattegrond in, maak je inlogaccounts en geef je accounts een rol. Organisaties
+// kunnen dit zelf niet: de database weigert het voor iedereen behalve de platformbeheerder.
 // Er staat niets ingevuld: alle namen, codes en adressen komen van de eigenaar.
 
 import { useState, type FormEvent } from 'react'
 import { api, type Beheer as BeheerData } from '../lib/api'
+import { LOKAAL, lokaalVerzoek } from '../lib/supabase'
 import { Laden, Leeg, Melding, Pil, tijd, useData } from '../components/ui'
 
 const SOORT: Record<string, string> = { groothandel: 'Groothandel', leverancier: 'Leverancier', vervoerder: 'Transport en logistiek', winkel: 'Winkel' }
@@ -41,18 +42,17 @@ export function Beheer({ naInrichten }: { naInrichten: () => void }) {
         <>
           <Organisaties data={data.data} doe={doe} />
           <Magazijnen data={data.data} doe={doe} />
+          <Inlogaccounts doe={doe} />
           <Accounts data={data.data} doe={doe} />
           <Aanvragen doe={doe} />
           <section className="kaart">
             <h2>Koppelingen</h2>
             <ul style={{ paddingLeft: 18, marginTop: 8 }}>
               <li>Uitnodigen per e-mail: <Pil status="geblokkeerd">Outlook nog niet gekoppeld</Pil></li>
-              <li>
-                Accounts naar Vorth: net als bij Autoservice Aker, elk kwartier. Staat aan zodra de sleutel van Vorth
-                (Producten, MANET) in <code>.env.local</code> staat; het logboek van de MANET-server zegt dan
-                &quot;Accounts naar Vorth: aan&quot;. Zie <code>docs/accounts-koppeling.md</code>.
-              </li>
-              <li>Vorth-boekhouding: <Pil>Nog niet verbonden</Pil> MANET boekt niets in Vorth.</li>
+              <li>Database: {LOKAAL
+                ? <><Pil status="actief">Ingebouwd op deze computer</Pil> Alles staat in de map <code>.lokale-database</code> in de MANET-map.</>
+                : <Pil status="actief">Eigen Supabase-project</Pil>}</li>
+              <li>Vorth: <Pil>Nog niet ingericht</Pil> MANET staat los van Vorth. Er gaat niets naar Vorth.</li>
               <li>Talen: Nederlands. Frans, Engels en Arabisch: <Pil>Nog niet vertaald</Pil></li>
             </ul>
           </section>
@@ -118,7 +118,7 @@ function Magazijnen({ data, doe }: { data: BeheerData; doe: Doe }) {
   const leesIn = async (id: string) => {
     setBezig(id)
     await doe(async () => {
-      const plan = (await import('../data/plattegrond.json')).default
+      const plan = (await import('@data/plattegrond.json')).default
       const n = await api.importeerPlattegrond(id, plan)
       return `Plattegrond ingelezen: ${n.zones} zones, ${n.locaties} plekken, ${n.docks} docks. Vakken in de gangen komen pas als de aantallen van de stellingleverancier bekend zijn.`
     })
@@ -177,6 +177,48 @@ function Magazijnen({ data, doe }: { data: BeheerData; doe: Doe }) {
   )
 }
 
+// Inlogaccounts in de ingebouwde database: e-mail, naam en een eerste wachtwoord. Die persoon kiest daarna zelf een
+// nieuw wachtwoord bij Mijn account. Met een eigen Supabase-project gaat dit via Supabase zelf.
+function Inlogaccounts({ doe }: { doe: Doe }) {
+  const [soort, setSoort] = useState<'nieuw' | 'wachtwoord'>('nieuw')
+  const [email, setEmail] = useState('')
+  const [naam, setNaam] = useState('')
+  const [wachtwoord, setWachtwoord] = useState('')
+  if (!LOKAAL) return null
+
+  const bewaar = async (e: FormEvent) => {
+    e.preventDefault()
+    const ok = await doe(async () => {
+      await lokaalVerzoek('account', { soort, email, naam, wachtwoord })
+      return soort === 'nieuw'
+        ? `Inlogaccount voor ${email.trim()} staat erin. Geef het nu hieronder een rol, en geef het wachtwoord persoonlijk door.`
+        : `Nieuw wachtwoord ingesteld voor ${email.trim()}. Die persoon is overal uitgelogd en logt in met het nieuwe wachtwoord.`
+    })
+    if (ok) { setEmail(''); setNaam(''); setWachtwoord('') }
+  }
+
+  return (
+    <section className="kaart">
+      <h2>Inlogaccounts</h2>
+      <p className="sub">Voor iedereen die in MANET werkt. Geef het eerste wachtwoord persoonlijk door, niet per e-mail.</p>
+      <form onSubmit={bewaar} style={{ marginTop: 12 }}>
+        <div className="filters" role="group" aria-label="Wat wil je doen?">
+          <button type="button" aria-pressed={soort === 'nieuw'} onClick={() => setSoort('nieuw')}>Nieuw account</button>
+          <button type="button" aria-pressed={soort === 'wachtwoord'} onClick={() => setSoort('wachtwoord')}>Nieuw wachtwoord voor bestaand account</button>
+        </div>
+        <div className="raster" style={{ alignItems: 'end' }}>
+          <div className="m-veld"><label htmlFor="in-email">E-mailadres</label><input id="in-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off" /></div>
+          <div className="m-veld"><label htmlFor="in-naam">Naam</label><input id="in-naam" value={naam} onChange={(e) => setNaam(e.target.value)} required autoComplete="off" /></div>
+          <div className="m-veld"><label htmlFor="in-ww">{soort === 'nieuw' ? 'Eerste wachtwoord' : 'Nieuw wachtwoord'}</label>
+            <input id="in-ww" type="password" value={wachtwoord} onChange={(e) => setWachtwoord(e.target.value)} required minLength={10} autoComplete="new-password" />
+            <div className="hint">Minstens 10 tekens.</div></div>
+          <div className="m-veld"><button className="m-knop" style={{ width: '100%' }}>{soort === 'nieuw' ? 'Account maken' : 'Wachtwoord instellen'}</button></div>
+        </div>
+      </form>
+    </section>
+  )
+}
+
 function Accounts({ data, doe }: { data: BeheerData; doe: Doe }) {
   const [email, setEmail] = useState('')
   const [naam, setNaam] = useState('')
@@ -210,8 +252,9 @@ function Accounts({ data, doe }: { data: BeheerData; doe: Doe }) {
         </table></div>
       )}
       <Melding soort="info">
-        Een nieuw account maak je eerst aan in Supabase: Authentication, Add user. Daarna geef je het hier een rol.
-        Een wachtwoord typ je nooit in MANET.
+        {LOKAAL
+          ? 'Maak eerst een inlogaccount (hierboven). Daarna geef je dat account hier een rol.'
+          : 'Een nieuw account maak je eerst aan in Supabase: Authentication, Add user. Daarna geef je het hier een rol.'}
       </Melding>
       {data.organisaties.length === 0 ? <p className="sub">Maak eerst een organisatie aan.</p> : (
         <form onSubmit={bewaar} className="raster" style={{ alignItems: 'end' }}>

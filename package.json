@@ -2,18 +2,19 @@
   "name": "manet",
   "version": "0.1.0",
   "private": true,
-  "description": "MANET: groothandel, magazijn en transport. Eigen app, eigen database, eigen localhost (3001).",
+  "description": "MANET: groothandel, magazijn en transport. Eigen app op localhost:3001, met een ingebouwde database tot er een eigen Supabase-project is.",
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -H 127.0.0.1 -p 3001",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -H 127.0.0.1 -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "controleer": "npm run typecheck && npm run lint && npm test"
+    "controleer": "npm run typecheck && npm run lint && npm test && npm run test:stroom",
+    "test:stroom": "node tools/stroom_test_lokaal.mjs"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.12.7",
+    "@electric-sql/pglite": "0.6.3",
     "@supabase/supabase-js": "^2.120.0",
     "next": "15.5.29",
     "react": "19.1.0",
@@ -29,5 +30,7 @@
     "typescript": "^5.7.3",
     "vitest": "^5.1.2"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

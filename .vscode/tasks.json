@@ -1,0 +1,25 @@
+{
+  // MANET starten in VS Code: Terminal, Run Task, "MANET starten". Daarna http://localhost:3001 openen.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MANET starten",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "manet",
+        "pattern": { "regexp": "^x^" },
+        "background": { "activesBegin": true, "beginsPattern": "next dev", "endsPattern": "Ready in" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "MANET controleren (tests)",
+      "type": "npm",
+      "script": "controleer",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    }
+  ]
+}

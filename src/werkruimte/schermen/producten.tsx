@@ -144,7 +144,7 @@ function Assortiment({ ctx, org }: { ctx: Context; org: Lidmaatschap }) {
             </> : <p className="sub">Verkoopprijs: niet zichtbaar voor jouw rol.</p>}
           </div>
 
-          <div className="m-veld"><label htmlFor="p-foto">Foto&apos;s</label><input id="p-foto" type="file" accept="image/*" multiple onChange={(e) => setFotos(e.target.files)} /><div className="hint">Nog niet getest met een echte foto. De opslagmap manet-productfoto staat klaar in Supabase.</div></div>
+          <div className="m-veld"><label htmlFor="p-foto">Foto&apos;s</label><input id="p-foto" type="file" accept="image/*" multiple onChange={(e) => setFotos(e.target.files)} /><div className="hint">Foto&apos;s worden bewaard bij MANET (in de ingebouwde database: in de map .lokale-database). Maximaal 20 MB per foto.</div></div>
           <button className="m-knop" disabled={!p.sku.trim() || !p.naam.trim() || codes.some(codeFout)} onClick={bewaar}>Product opslaan</button>
         </section>
       )}

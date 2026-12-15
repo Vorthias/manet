@@ -44,15 +44,16 @@ describe("toegestanePaginas", () => {
 
 describe("adressen", () => {
   it("leest de pagina uit het adres", () => {
-    expect(paginaUitPad("/manet")).toBe("overzicht");
-    expect(paginaUitPad("/manet/scanner")).toBe("scanner");
-    expect(paginaUitPad("/manet/bestaat-niet")).toBe("overzicht");
+    expect(paginaUitPad("/")).toBe("overzicht");
+    expect(paginaUitPad("/scanner")).toBe("scanner");
+    expect(paginaUitPad("/taken/123")).toBe("taken");
+    expect(paginaUitPad("/bestaat-niet")).toBe("overzicht");
     expect(paginaUitPad(null)).toBe("overzicht");
   });
 
   it("maakt het adres voor een pagina", () => {
-    expect(padVoor("overzicht")).toBe("/manet");
-    expect(padVoor("taken")).toBe("/manet/taken");
+    expect(padVoor("overzicht")).toBe("/");
+    expect(padVoor("taken")).toBe("/taken");
   });
 });
 

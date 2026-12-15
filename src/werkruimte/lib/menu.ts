@@ -18,14 +18,14 @@ export const TITEL: Record<Pagina, string> = {
   beheer: "Inrichten en accounts",
 };
 
-/** Leest de pagina uit het adres /manet/<pagina>. Een onbekend adres wordt het overzicht. */
+/** Leest de pagina uit het adres /<pagina> (MANET heeft zijn eigen site). Een onbekend adres wordt het overzicht. */
 export function paginaUitPad(pad: string | null | undefined): Pagina {
-  const deel = (pad ?? "").replace(/^\/manet\/?/, "").split("/")[0] ?? "";
+  const deel = (pad ?? "").replace(/^\/+/, "").split("/")[0] ?? "";
   return (PAGINAS as string[]).includes(deel) ? (deel as Pagina) : "overzicht";
 }
 
 export function padVoor(p: Pagina): string {
-  return p === "overzicht" ? "/manet" : `/manet/${p}`;
+  return p === "overzicht" ? "/" : `/${p}`;
 }
 
 /** De schermen die bij de rechten van deze gebruiker en het gekozen magazijn horen, in menuvolgorde. */

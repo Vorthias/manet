@@ -1,9 +1,9 @@
-/* Wat dit doet: de stijl van MANET binnen het Vorth-portaal.
+/* Wat dit doet: de stijl van MANET (eigen site op localhost:3001; tot 15-12-2026 zat MANET in het Vorth-portaal).
    De eigenaar heeft op 14-12-2026 gevraagd de MANET-stijl te behouden ("Behoud de MANET-stijl"):
    dezelfde kleuren en vormen als de schermvoorbeelden, met de petrolkleur van het magazijnportaal.
-   Daarom staat hier een eigen set kleuren. Alles hangt onder .manet, zodat niets buiten MANET verandert.
-   Klassen die Vorth zelf al gebruikt (knop, veld, code, scan) heten hier m-knop, m-veld, m-code en m-scan.
-   Beweging: alleen het laadvlak schuift; bij "verminder beweging" staat het stil (ook de regel in globals.css). */
+   Alles hangt onder .manet (de body van de site).
+   Knoppen, velden, codes en scanvelden heten m-knop, m-veld, m-code en m-scan.
+   Beweging: alleen het laadvlak schuift; bij "verminder beweging" staat het stil. */
 
 .manet {
   --ink: #16202b; --ink2: #465362; --ink3: #6b7785; --line: #d9dee5; --line2: #e6eaef; --bg: #f4f6f8; --card: #fff; --head: #eef1f5;
@@ -103,14 +103,14 @@
 /* scanner (MC2200: 4 inch, 480 x 800) */
 .manet .scanner { max-width: 520px; margin: 0 auto; }
 .manet .scanner .stap { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink2); }
-.manet .scanner .groot { font-size: 34px; font-weight: 800; letter-spacing: 0.02em; }
+.manet .scanner .groot:not(.m-knop) { font-size: 34px; font-weight: 800; letter-spacing: 0.02em; }
 .manet .scanner input.m-scan { font-size: 22px; min-height: 60px; font-family: ui-monospace, Menlo, monospace; }
 .manet .scanner .regel { border: 2px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fff; }
 .manet .scanner .regel.actief { border-color: var(--acc); box-shadow: 0 0 0 3px var(--soft); }
 .manet .scanner .regel.klaar { opacity: 0.6; }
 .manet .wachtrij { font-size: 13px; }
 
-/* Met de zijbalk van Vorth ernaast is er minder ruimte: de plattegrond en het detail onder elkaar tot 1280px. */
+/* Met de zijbalk ernaast is er minder ruimte: de plattegrond en het detail onder elkaar tot 1280px. */
 @media (max-width: 1279px) {
   .manet .plan-wrap { grid-template-columns: minmax(0, 1fr); }
   .manet .detail { position: static; max-height: none; }
@@ -131,4 +131,60 @@
 @keyframes manet-skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 @media (prefers-reduced-motion: reduce) {
   .manet *, .manet *::before, .manet *::after { transition: none !important; animation: none !important; }
+}
+
+/* ============================================================ de eigen site van MANET (sinds 15-12-2026)
+   Pagina, zijbalk met menu, inloggen. Zelfde kleuren als hierboven: donker vlak met de petrolkleur van het magazijnportaal.
+   Vanaf 1024px staat het menu altijd links; op tablet, telefoon en scanner zit het achter de knop Menu. */
+html, body { margin: 0; padding: 0; }
+body.manet {
+  background: var(--bg); min-height: 100vh; font-size: 15px; line-height: 1.45;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.manet .laadscherm { display: grid; place-items: center; min-height: 100vh; color: var(--ink2); font-weight: 600; }
+
+.manet .los { display: grid; place-items: center; min-height: 100vh; padding: 24px 16px; }
+.manet .los-kaart { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sh); padding: 24px; }
+.manet .los-kaart h1 { margin-bottom: 12px; }
+.manet .merk-groot { font-size: 28px; font-weight: 800; letter-spacing: 0.04em; color: var(--acc); margin-bottom: 18px; }
+.manet .merk-groot span { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ink2); }
+
+.manet .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.manet .balk { display: none; }
+.manet .zijbalk {
+  background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 18px; padding: 20px 14px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.manet .zijbalk .merk { font-size: 22px; font-weight: 800; letter-spacing: 0.06em; padding: 0 8px; border-left: 4px solid var(--acc); }
+.manet .zijbalk .merk span { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, 0.6); margin-top: 2px; }
+.manet .zijbalk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.manet .zijbalk a, .manet .zijbalk button {
+  display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: rgba(255, 255, 255, 0.82);
+  text-decoration: none; font-weight: 600; font-size: 15px; background: none; border: 0; width: 100%; text-align: left;
+}
+.manet .zijbalk a:hover, .manet .zijbalk button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.manet .zijbalk a[aria-current="page"] { background: var(--acc); color: #fff; }
+.manet .zijbalk :focus-visible { outline-color: #7fd3da; }
+.manet .zijbalk .onder { margin-top: auto; display: grid; gap: 2px; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 14px; }
+.manet .zijbalk .wie { padding: 0 12px 8px; font-size: 14px; overflow-wrap: anywhere; }
+.manet .zijbalk .wie span { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.manet .zijbalk .db { margin: 10px 12px 0; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
+.manet .inhoud { padding: 24px 28px 40px; min-width: 0; }
+
+@media (max-width: 1023px) {
+  .manet .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: start; }
+  .manet .balk {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--ink); color: #fff;
+    padding: 8px 12px; position: sticky; top: 0; z-index: 20;
+  }
+  .manet .merk-klein { font-weight: 800; letter-spacing: 0.06em; font-size: 18px; border-left: 4px solid var(--acc); padding-left: 8px; }
+  .manet .menu-knop { min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.4); background: none; color: #fff; font-weight: 700; font-size: 15px; }
+  .manet .zijbalk { display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0; height: auto; z-index: 19; }
+  .manet .zijbalk.open { display: flex; }
+  .manet .zijbalk .merk { display: none; }
+  .manet .inhoud { padding: 16px 16px 32px; }
+}
+@media (max-width: 760px) {
+  .manet .inhoud { padding: 12px 10px 28px; }
 }

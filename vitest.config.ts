@@ -1,5 +1,5 @@
-// Wat dit doet: de instellingen voor de codetests van MANET (menu, barcodes, wachtrij, accounts naar Vorth).
-// De database heeft eigen tests in tests/ (SQL).
+// Wat dit doet: de instellingen voor de codetests van MANET (menu, barcodes, wachtrij, ingebouwde database).
+// De ketentest van de database (tests/stroom_test.sql) draait met npm run test:stroom.
 
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
